@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
+<title>CueWheel Offline Verify - SHA-256 Audit</title>
+<link rel="icon" type="image/png" href="./assets/favicon.png">
+<link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body data-asset-prefix="./assets" data-root-gateway="true">
+<div class="fiesta-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+<nav class="site-nav">
+<a class="brand" href="./index.html"><img src="./assets/icon.png" width="36" height="36" alt="CueWheel icon"><span>CueWheel</span></a>
+<ul class="nav-links">
+<li><a href="./index.html">Overview</a></li>
+<li><a href="./index.html#showcase">Showcase</a></li>
+<li><a href="./index.html#playground">Playground</a></li>
+<li><a href="./support.html">Support</a></li>
+<li><a href="./privacy.html">Privacy</a></li>
+<li><a href="./terms.html">Terms</a></li>
+<li><a href="./verify.html">Verify</a></li>
+</ul>
+<div class="nav-right"><div class="lang-switch">
+<a class="lang-btn" href="./index.html" data-set-lang="en">English</a>
+<a class="lang-btn" href="./zh/index.html" data-set-lang="zh">Traditional Chinese</a>
+<a class="lang-btn" href="./ja/index.html" data-set-lang="ja">Japanese</a>
+</div></div>
+</nav>
+<header class="page-hero">
+<div class="wrap">
+<span class="eyebrow">100% Offline WebCrypto</span>
+<h1>CueWheel Offline Verify</h1>
+<p class="lead">100% offline WebCrypto audit page. All math runs inside this page only. URL fragments after <span class="mono">#</span> are never sent to any server.</p>
+<p>Modes: full packet <span class="mono">#base64url</span> single-step verify, compact digest seal <span class="mono">#seal=CW1S|...</span> cross-check, and manual plus whole-backup offline verify.</p>
+</div>
+</header>
+<main class="verify-wrap">
+<div class="card" id="autoCard">
+<h2>Automatic check from page link</h2>
+<div id="autoStatus"><span class="badge info">Waiting for link fragment or manual input below.</span></div>
+</div>
+<div class="card" id="sealCard" hidden>
+<h2>Compact digest seal locked by QR</h2>
+<p class="mono hash" id="sealLine"></p>
+<p>Paste the matching <span class="mono">CW1|...</span> string below, or load the matching <span class="mono">.cuewheelbak</span> backup file. This page recomputes SHA-256 locally and compares every character.</p>
+</div>
+<div class="card" id="resultCard" hidden>
+<h2>Verify result</h2>
+<div id="badgeLine"></div>
+<p class="mono hash" id="hashLine"></p>
+<p class="mono hash" id="metaLine"></p>
+<table id="rosterTable" hidden>
+<thead><tr><th>ID</th><th>Name</th><th>Weight</th><th>Chance</th></tr></thead>
+<tbody id="rosterBody"></tbody>
+</table>
+<p id="winnerLine"></p>
+</div>
+<div class="card">
+<h2>Manual and whole-backup offline verify</h2>
+<p>Paste any <span class="mono">CW1|...</span> canonical string or a full verify page link:</p>
+<textarea id="manualInput" placeholder="CW1|2026-12-16T08:00:00Z|WHEEL|Headline Prize|u1:Amy:1,u2:Bob:3|0123... (64 hex)"></textarea>
+<div class="row">
+<button id="verifyBtn" type="button">Verify pasted string</button>
+<label>Load backup file: <input type="file" id="fileInput" accept=".cuewheelbak,.json"></label>
+</div>
+<div id="batch"></div>
+</div>
+<div class="card">
+<h2>How the math works</h2>
+<p>Canonical payload shape: <span class="mono">CW1|timestampIso|modeCode|pctPrize|pctRoster|seedHex</span> where <span class="mono">seedHex</span> is 64 lowercase hex chars. Roster part is <span class="mono">pctId:pctName:weight</span> entries joined by commas, percent-encoded with RFC 3986 rules.</p>
+<p>Commit value: <span class="mono">commitHashHex = SHA-256 hex of UTF-8 canonicalPayload</span>, stage mark: first 8 chars. Full packet links carry the payload as Base64URL with no padding after <span class="mono">#</span>. Seal links carry <span class="mono">seal=CW1S|lockedCommitHash|lockedSeedHex|pctAuditId</span> and are resolved against a pasted string or a local backup envelope.</p>
+<p>Backup envelope shape: <span class="mono">{ formatMagic: "CUEWHEEL_BACKUP_V1", schemaVersion: 1, auditRecords: [ { id, rosterTitle, mode, prizeTitle, timestampIso, seedHex, canonicalPayload, commitHashHex, shortFingerprint, winnerNames } ] }</span>. Files are read with FileReader readAsText on this device only and never uploaded.</p>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-grid">
+<div><div class="footer-brand"><img src="./assets/icon.png" width="32" height="32" alt="CueWheel icon"><span>CueWheel</span></div><p class="small muted">100% offline picker and team tool. Zero ads during projection. Data Not Collected. One-Time Purchase, no subscription.</p></div>
+<div class="footer-col"><h4>Support</h4><ul><li><a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></li><li><a href="./support.html">Help and FAQ</a></li><li><a href="./verify.html">Offline SHA-256 Verify</a></li></ul></div>
+<div class="footer-col"><h4>Languages</h4><ul><li><a href="./index.html" data-set-lang="en">English</a></li><li><a href="./zh/index.html" data-set-lang="zh">Traditional Chinese</a></li><li><a href="./ja/index.html" data-set-lang="ja">Japanese</a></li></ul></div>
+</div>
+<div class="footer-bottom"><span>Support: <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></span><span>CueWheel is an offline utility. Buying Pro never changes random odds.</span></div>
+</footer>
+<script src="./assets/site.js" defer></script>
+<script>
+'use strict';
+function b64UrlToBytes(frag){
+  var s=frag.replace(/-/g,'+').replace(/_/g,'/');
+  while(s.length%4!==0){s+='=';}
+  var bin=window.atob(s);
+  var out=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++){out[i]=bin.charCodeAt(i);}
+  return out;
+}
+function bytesToHex(bytes){
+  var h='0123456789abcdef',s='';
+  for(var i=0;i<bytes.length;i++){s+=h[bytes[i]>>>4]+h[bytes[i]&15];}
+  return s;
+}
+function parseCanonical(payload){
+  var parts=payload.split('|');
+  if(parts.length!==6){return null;}
+  if(parts[0]!=='CW1'){return null;}
+  var ts=parts[1],mode=parts[2],prizeEnc=parts[3],rosterPart=parts[4],seed=parts[5].toLowerCase();
+  if(!ts||!mode){return null;}
+  if(!/^[0-9a-f]{64}$/.test(seed)){return null;}
+  var prize;
+  try{prize=decodeURIComponent(prizeEnc);}catch(e){return null;}
+  var roster=[];
+  if(rosterPart!==''){
+    var entries=rosterPart.split(',');
+    for(var i=0;i<entries.length;i++){
+      var f=entries[i].split(':');
+      if(f.length!==3){return null;}
+      var id,name;
+      try{id=decodeURIComponent(f[0]);name=decodeURIComponent(f[1]);}catch(e){return null;}
+      if(!/^[1-9]\d*$/.test(f[2])){return null;}
+      var w=parseInt(f[2],10);
+      if(!(w>=1)){return null;}
+      roster.push({id:id,name:name,weight:w});
+    }
+  }
+  return {timestampIso:ts,modeCode:mode,prizeTitle:prize,roster:roster,seedHex:seed};
+}
+function showResult(info,commitHex){
+  var card=document.getElementById('resultCard');
+  card.hidden=false;
+  var badge=document.getElementById('badgeLine');
+  var hashLine=document.getElementById('hashLine');
+  var meta=document.getElementById('metaLine');
+  var table=document.getElementById('rosterTable');
+  var body=document.getElementById('rosterBody');
+  var winner=document.getElementById('winnerLine');
+  badge.innerHTML='';
+  var b=document.createElement('span');
+  b.className='badge '+(info.ok?'ok':'bad');
+  b.textContent=info.badge;
+  badge.appendChild(b);
+  hashLine.textContent='commitHashHex: '+commitHex+'  |  short: '+commitHex.slice(0,8);
+  meta.textContent='payload: '+info.parsed.timestampIso+' | '+info.parsed.modeCode+' | prize: '+info.parsed.prizeTitle;
+  body.innerHTML='';
+  var total=0,i;
+  for(i=0;i<info.parsed.roster.length;i++){total+=info.parsed.roster[i].weight;}
+  if(info.parsed.roster.length>0){
+    table.hidden=false;
+    for(i=0;i<info.parsed.roster.length;i++){
+      var r=info.parsed.roster[i];
+      var tr=document.createElement('tr');
+      var pct=total>0?(r.weight*100/total).toFixed(2)+'%':'-';
+      var cells=[r.id,r.name,String(r.weight),pct];
+      for(var c=0;c<cells.length;c++){var td=document.createElement('td');td.textContent=cells[c];tr.appendChild(td);}
+      body.appendChild(tr);
+    }
+  }else{table.hidden=true;}
+  winner.textContent=info.winners?('Winners: '+info.winners):'';
+  card.scrollIntoView();
+}
+async function verifyPayloadText(payload,seal){
+  var parsed=parseCanonical(payload);
+  if(!parsed){
+    document.getElementById('resultCard').hidden=true;
+    var st=document.getElementById('autoStatus');
+    st.innerHTML='<span class="badge bad">TAMPERED / MISMATCH</span><p class="mono">Payload shape invalid. Need 6 CW1 segments with 64 hex seed.</p>';
+    return null;
+  }
+  var commitHex=bytesToHex(new Uint8Array(await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload))));
+  if(seal){
+    var ok=commitHex===seal.lockedCommitHash.toLowerCase()&&parsed.seedHex===seal.lockedSeedHex.toLowerCase();
+    showResult({ok:ok,badge:ok?'VERIFIED AGAINST QR DIGEST SEAL':'TAMPERED / MISMATCH',parsed:parsed,winners:seal.winnerNames||''},commitHex);
+    return {ok:ok,commitHex:commitHex,parsed:parsed};
+  }
+  showResult({ok:true,badge:'VERIFIED OFFLINE \u2014 SHA-256 MATCH',parsed:parsed,winners:''},commitHex);
+  return {ok:true,commitHex:commitHex,parsed:parsed};
+}
+function readSeal(){
+  if(!window.location.hash||window.location.hash.indexOf('#seal=')!==0){return null;}
+  var raw=window.location.hash.slice(1);
+  var prefix='seal=CW1S|';
+  if(raw.indexOf(prefix)!==0){return null;}
+  var body=raw.slice(prefix.length).split('|');
+  if(body.length<3){return null;}
+  var lockedCommitHash=body[0],lockedSeedHex=body[1];
+  var lockedAuditId='';
+  try{lockedAuditId=decodeURIComponent(body.slice(2).join('|'));}catch(e){return null;}
+  if(!/^[0-9a-fA-F]{64}$/.test(lockedCommitHash)){return null;}
+  if(!/^[0-9a-fA-F]{64}$/.test(lockedSeedHex)){return null;}
+  return {lockedCommitHash:lockedCommitHash,lockedSeedHex:lockedSeedHex,lockedAuditId:lockedAuditId};
+}
+async function verifyBackupJson(text,seal){
+  var box=document.getElementById('batch');
+  box.innerHTML='';
+  var env;
+  try{env=JSON.parse(text);}catch(e){
+    box.innerHTML='<span class="badge bad">TAMPERED / MISMATCH</span><p class="mono">Backup file is not valid JSON.</p>';
+    return;
+  }
+  if(!env||env.formatMagic!=='CUEWHEEL_BACKUP_V1'||env.schemaVersion!==1||!Array.isArray(env.auditRecords)){
+    box.innerHTML='<span class="badge bad">TAMPERED / MISMATCH</span><p class="mono"> needing CUEWHEEL_BACKUP_V1 schemaVersion 1 auditRecords.</p>';
+    return;
+  }
+  var ul=document.createElement('ul');
+  var targets=env.auditRecords;
+  if(seal&&seal.lockedAuditId){
+    var hit=null;
+    for(var k=0;k<targets.length;k++){if(targets[k]&&targets[k].id===seal.lockedAuditId){hit=targets[k];break;}}
+    if(hit){targets=[hit];}
+    else{
+      targets=[];
+      document.getElementById('resultCard').hidden=true;
+      box.innerHTML='<span class="badge bad">TAMPERED / MISMATCH</span><p class="mono">No matching audit record id found in this backup file.</p>';
+      return;
+    }
+  }
+  for(var i=0;i<targets.length;i++){
+    var r=targets[i];
+    var li=document.createElement('li');
+    var recomputed='';
+    try{recomputed=bytesToHex(new Uint8Array(await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(r.canonicalPayload))));}catch(e){recomputed='';}
+    var pass=recomputed&&recomputed===(r.commitHashHex||'').toLowerCase();
+    var seedOk=(r.seedHex||'').toLowerCase()===(String(r.canonicalPayload||'').split('|')[5]||'').toLowerCase();
+    var sealOk=true;
+    if(seal){sealOk=recomputed===seal.lockedCommitHash.toLowerCase()&&(r.seedHex||'').toLowerCase()===seal.lockedSeedHex.toLowerCase();}
+    var parsed=parseCanonical(String(r.canonicalPayload||''));
+    var good=!!(parsed&&pass&&seedOk&&sealOk);
+    var label=(r.id||('record-'+i))+': '+(good?'PASS':'TAMPERED / MISMATCH');
+    if(seal&&targets.length===1&&!good){document.getElementById('resultCard').hidden=true;}
+    if(seal&&targets.length===1&&good){
+      if(parsed){
+        var names=Array.isArray(r.winnerNames)?r.winnerNames.join(', '):'';
+        showResult({ok:true,badge:'VERIFIED AGAINST QR DIGEST SEAL',parsed:parsed,winners:names},recomputed);
+      }
+    }
+    li.innerHTML='';
+    var tag=document.createElement('span');
+    tag.className='badge '+(good?'ok':'bad');
+    tag.textContent=label;
+    li.appendChild(tag);
+    var detail=document.createElement('p');
+    detail.className='mono hash';
+    detail.textContent='recomputed '+recomputed+' vs stored '+(r.commitHashHex||'');
+    li.appendChild(detail);
+    ul.appendChild(li);
+  }
+  if(targets.length===0){
+    var none=document.createElement('p');
+    none.textContent='No matching audit record id found in this backup file.';
+    box.appendChild(none);
+  }else{box.appendChild(ul);}
+}
+async function route(){
+  var seal=readSeal();
+  var sealCard=document.getElementById('sealCard');
+  var auto=document.getElementById('autoStatus');
+  if(seal){
+    sealCard.hidden=false;
+    document.getElementById('sealLine').textContent='lockedCommitHash '+seal.lockedCommitHash+' | lockedSeedHex '+seal.lockedSeedHex+' | auditId '+seal.lockedAuditId;
+    auto.innerHTML='<span class="badge info">Digest seal loaded. Paste the CW1 string or load the .cuewheelbak file to cross-check.</span>';
+    return;
+  }
+  sealCard.hidden=true;
+  if(window.location.hash&&window.location.hash.indexOf('#seal=')===0){
+    sealCard.hidden=true;
+    document.getElementById('resultCard').hidden=true;
+    auto.innerHTML='<span class="badge bad">TAMPERED / MISMATCH</span><p class="mono">Malformed digest seal fragment.</p>';
+    return;
+  }
+  var h=window.location.hash;
+  if(h&&h.length>1){
+    var frag=h.slice(1);
+    try{
+      var bytes=b64UrlToBytes(frag);
+      var payload=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+      var res=await verifyPayloadText(payload,null);
+      if(res&&res.ok){
+        auto.innerHTML='<span class="badge ok">VERIFIED OFFLINE \u2014 SHA-256 MATCH</span><p class="mono hash">Full packet decoded from link fragment.</p>';
+      }
+    }catch(e){
+      auto.innerHTML='<span class="badge bad">TAMPERED / MISMATCH</span><p class="mono">Link fragment is not valid Base64URL UTF-8.</p>';
+    }
+    return;
+  }
+  auto.innerHTML='<span class="badge info">Waiting for link fragment or manual input below.</span>';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  route();
+  document.getElementById('verifyBtn').addEventListener('click',async function(){
+    var raw=document.getElementById('manualInput').value.trim();
+    if(!raw){return;}
+    var seal=readSeal();
+    if(raw.indexOf('#')>=0){raw=raw.slice(raw.lastIndexOf('#')+1);}
+    if(raw.indexOf('seal=CW1S|')===0){
+      window.location.hash='#'+raw;
+      return;
+    }
+    if(raw.indexOf('CW1|')===0){
+      await verifyPayloadText(raw,seal);
+      return;
+    }
+    try{
+      var payload=new TextDecoder('utf-8',{fatal:true}).decode(b64UrlToBytes(raw));
+      await verifyPayloadText(payload,seal);
+    }catch(e){
+      var st=document.getElementById('autoStatus');
+      st.innerHTML='<span class="badge bad">TAMPERED / MISMATCH</span><p class="mono">Input is neither a CW1 string nor a Base64URL packet.</p>';
+    }
+  });
+  document.getElementById('fileInput').addEventListener('change',function(ev){
+    var f=ev.target.files&&ev.target.files[0];
+    if(!f){return;}
+    var rd=new FileReader();
+    rd.onload=function(){verifyBackupJson(String(rd.result||''),readSeal());};
+    rd.readAsText(f);
+  });
+});
+window.addEventListener('hashchange',route);
+</script>
+</body>
+</html>

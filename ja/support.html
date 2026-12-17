@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+<title>CueWheel 公式サポートと FAQ — オフライン抽選ステージの使い方</title>
+<meta name="description" content="CueWheel 公式サポート：診断メールの自動下書き、アドレスコピー、AirPlay 二画面、CSV 文字コード、あみだくじ自分除外、席替え、オフライン SHA-256 検証の 8 大 FAQ。">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-asset-prefix="../assets" data-lang="ja">
+<div class="fiesta-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+<nav class="site-nav">
+<a class="brand" href="./index.html"><img src="../assets/icon.png" width="36" height="36" alt="CueWheel アイコン"><span>CueWheel</span></a>
+<ul class="nav-links">
+<li><a href="./index.html">概要</a></li>
+<li><a href="./index.html#showcase">実機画面</a></li>
+<li><a href="./index.html#playground">体験プレイグラウンド</a></li>
+<li><a href="./support.html">サポート</a></li>
+<li><a href="./privacy.html">プライバシー</a></li>
+<li><a href="./terms.html">利用規約</a></li>
+<li><a href="../verify.html">オフライン検証</a></li>
+</ul>
+<div class="nav-right"><div class="lang-switch">
+<a class="lang-btn" href="../en/support.html" data-set-lang="en">English</a>
+<a class="lang-btn" href="../zh/support.html" data-set-lang="zh">繁體中文</a>
+<a class="lang-btn active" href="./support.html" data-set-lang="ja">日本語</a>
+</div></div>
+</nav>
+
+<header class="page-hero">
+<div class="wrap">
+<span class="eyebrow">公式サポートセンター</span>
+<h1>CueWheel サポートと FAQ</h1>
+<p class="lead">忘年会・新年会の本番投影、教室の席替え、オフライン公証指紋の検証でお困りですか。下の診断メール下書きを使うか、キーワードで 8 件の実践 FAQ を絞り込んでください。</p>
+</div>
+</header>
+
+<main class="wrap">
+<section class="section" style="padding-top:8px">
+<div class="contact-grid">
+<article class="card mail-card">
+<h2>登録不要・ワンクリック診断メール下書き</h2>
+<p>ボタンを押すと <strong>aomeios.support@gmail.com</strong> 宛てのサポートメールに必要項目を自動入力します。メールアプリで送信を押すまで何も送信されません。</p>
+<a class="btn btn-primary" href="mailto:aomeios.support@gmail.com" data-diagnostic-mail data-subject="CueWheel サポート診断メール" data-body="CueWheel サポート担当様&#10;&#10;発生した状況をご記入ください：&#10;- 端末モデルと iOS バージョン：&#10;- アプリバージョンと言語（日本語／English／繁體中文）：&#10;- 使用モード（ルーレット／あみだくじ／式典ドラム／教室座席表／マルチタッチ分け）：&#10;- 再現手順：&#10;- 期待した結果と実際の結果：&#10;- オフライン時か、AirPlay／HDMI 二画面接続時のどちらで発生しましたか？&#10;&#10;よろしくお願いします。">診断メールを開く（自動入力）</a>
+<button class="btn btn-secondary" type="button" data-copy-email data-toast="サポートメールをコピーしました：aomeios.support@gmail.com">サポートアドレスをコピー</button>
+<p class="small muted">直接連絡先：<a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
+</article>
+<article class="card mail-card">
+<h2>オフライン検証ページと GitHub Issues</h2>
+<p>ネット接続なしで抽選を再検証できます。CW1 文字列を貼るか .cuewheelbak バックアップを読み込むと、WebCrypto が端末内で SHA-256 を再計算して公証指紋と照合します。</p>
+<div class="row-wrap">
+<a class="btn btn-primary" href="../verify.html">オフライン SHA-256 検証を開く</a>
+<a class="btn btn-secondary" href="https://github.com/aomeios/cuewheel/issues">GitHub Issues</a>
+</div>
+<p class="small muted">アカウント登録は不要です。公開 issue には実在の名簿や個人情報を貼らず、合成サンプルか CW1 指紋のみをお知らせください。</p>
+</article>
+</div>
+</section>
+
+<section class="section" id="faq">
+<div class="section-head">
+<span class="eyebrow">実践解答</span>
+<h2>現場で役立つ 8 つの FAQ</h2>
+<p class="lead">AirPlay、CSV、座席表、あみだくじ、バックアップ、検証、購入復元などのキーワードで即時絞り込み。</p>
+</div>
+<div class="faq-search-wrap">
+<input class="faq-search" id="faq-search" type="search" placeholder="キーワードで FAQ を検索..." aria-label="キーワードで FAQ を絞り込む">
+</div>
+<div class="faq-list">
+<details class="faq-item">
+<summary>1. AirPlay や HDMI の二画面プレゼンターモードはどう開始しますか？</summary>
+<p>AirPlay の画面ミラーリング、または USB-C／Lightning HDMI アダプタで iPhone や iPad をテレビ・プロジェクターへ接続します。CueWheel が外部 UIWindowScene を自動検出し、スマホは手元専用ディレクター卓、外部の 16:9 クリーンステージにはルーレット・あみだくじ・座席表・式典ドラムと SHA-256 指紋だけを表示します。名簿編集・設定・課金画面・手元プレビュー操作は外部画面に一切出ません。</p>
+</details>
+<details class="faq-item">
+<summary>2. Excel や CSV・TSV から Shift-JIS・Big5 の名簿を取り込めますか？</summary>
+<p>Excel、Numbers、メモから列ごとコピーして貼り付けるか、.csv／.tsv ファイルを読み込みます。UTF-8、日本語 Shift-JIS、繁体字中国語 Big5 を自動判定し、出席番号・氏名・任意の重み列を対応付けます。二層ネームプレートで同姓同名の区別も明瞭です。</p>
+</details>
+<details class="faq-item">
+<summary>3. 忘年会・新年会幹事が急な追加賞を出したり、欠席当選者を再抽選できますか？</summary>
+<p>はい。Pro の多段階賞品キューなら約 3 秒でサプライズ追加賞を加えて続行でき、名簿を作り直す必要はありません。当選者が不在の場合は無効票として記録し再抽選します。元の抽選と無効票再抽選の両方が端末内の監査履歴に残り、幹事や進行役が後から確認できます。</p>
+</details>
+<details class="faq-item">
+<summary>4. 教室 M×N 座席表の通路・固定席・NG ペアはどう扱われますか？</summary>
+<p>行数と列数を設定し、不要なマスを押して通路や空席を無効化します。固定席のロック、前列優先区、NG ペア互斥に対応し、手動の席交換はメモ付きで保持されます。180° 視点反転ボタンで教卓俯瞰ビューと黒板向き生徒ビューを切替えても、中心対称の座席対応と SHA-256 指紋は一切変わりません。</p>
+</details>
+<details class="faq-item">
+<summary>5. あみだくじでプレゼント交換の自分当たり 0% はどう保証しますか？</summary>
+<p>プレゼント交換の自分除外モードでは、すべての合法な完全錯列の中から均等に抽択するアルゴリズムを使うため、各有効メンバーが自分を引く確率は厳密に 0% です。ルーレットで重みを設定した場合も隠れ重みは一切なく、扇形比率・正確な当選確率％・監査証明内容をステージと A4 証明書に正直に表示します。イカサマ機能ゼロを貫きます。</p>
+</details>
+<details class="faq-item">
+<summary>6. 無料版に上限超の大きなバックアップを読み込むとデータは消えますか？</summary>
+<p>消えません。無料クリーン版は常設 2 組 × 各最大 40 名で、五つの遊び方すべてと広告ゼロを永久提供します。2 組超または 40 名超の .cuewheelbak を読み込んでも既存名簿と監査記録は 100% 保持され閲覧可能で、切り捨てや削除は行いません。3 組目の追加、大人数抽選、二画面進行、PDF 出力時のみ穏やかに Pro を案内します。</p>
+</details>
+<details class="faq-item">
+<summary>7. QR オフライン SHA-256 検証はどう動きますか？</summary>
+<p>抽選は第 0 フレーム前に標準 CW1 文字列を確定封存します。A4 証明書やアプリの QR リンクは内容を静的検証ページの # 以降へ格納し、URL フラグメントはサーバーへ送信されません。verify.html を開いて CW1 文字列を貼るか .cuewheelbak を読み込むと、WebCrypto が端末内で SHA-256 を再計算し、一致すれば緑の VERIFIED OFFLINE、1 文字でも改ざんされていれば TAMPERED / MISMATCH を表示します。</p>
+</details>
+<details class="faq-item">
+<summary>8. 機種変更後の購入復元（Restore Purchases）手順は？</summary>
+<p>Pro は非消耗型の単一ライフタイム買い切り（SKU：com.chris.cuewheel.pro.lifetime）で、サブスクなし・自動更新なしです。新しい端末で同じ Apple ID にサインインし、Pro 画面を開いて購入ボタン隣の「Restore Purchases（購入復元）」を押すと StoreKit 2 が権利を検証します。オフライン封印済みの Pro 権利は優先的に有効を維持し、StoreKit の明確な返金取消時のみ解除されます。</p>
+</details>
+</div>
+<p class="faq-empty" hidden>該当する FAQ がありません。別のキーワードを試すか、aomeios.support@gmail.com までご連絡ください。</p>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="footer-grid">
+<div>
+<div class="footer-brand"><img src="../assets/icon.png" width="32" height="32" alt="CueWheel アイコン"><span>CueWheel</span></div>
+<p class="small muted">100% オフライン抽選ステージ。投影中広告ゼロ。Data Not Collected。買い切り・サブスクなし。</p>
+<p class="small">サポート：<a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
+</div>
+<div class="footer-col">
+<h4>製品ガイド</h4>
+<ul>
+<li><a href="./index.html#playground">体験プレイグラウンド</a></li>
+<li><a href="./index.html#showcase">実機画面 4 枚</a></li>
+<li><a href="./index.html#compare">競合比較表</a></li>
+<li><a href="./index.html#pricing">無料版 vs Pro</a></li>
+<li><a href="./index.html#open-source-notices">OSS ライセンス表記</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>サポート・法務</h4>
+<ul>
+<li><a href="./support.html">サポートと FAQ</a></li>
+<li><a href="./privacy.html">プライバシーポリシー</a></li>
+<li><a href="./terms.html">利用規約と EULA</a></li>
+<li><a href="../verify.html">オフライン SHA-256 検証</a></li>
+<li><a href="https://github.com/aomeios/cuewheel/issues">GitHub Issues</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom"><span>Copyright 2026 CueWheel。純オフライン非賭博ツール。</span><span>サポート：<a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

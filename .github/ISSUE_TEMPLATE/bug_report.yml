@@ -1,0 +1,31 @@
+name: Bug Report / 問題回報
+description: Report a bug or edge case in CueWheel (iOS / Offline Verify)
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / 平台
+      options:
+        - iOS (iPhone / iPad)
+        - External Display (AirPlay / HDMI)
+        - Offline WebCrypto Verifier (verify.html)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: OS & CueWheel Version / 系統與版本
+      placeholder: "e.g., iOS 18.4 · CueWheel 1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce & Expected Behavior / 重現步驟與預期結果
+      placeholder: "1. Select mode...
+2. Tap CUE!...
+3. Observe..."
+    validations:
+      required: true

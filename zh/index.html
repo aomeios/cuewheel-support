@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+<title>CueWheel：零廣告離線轉盤抽籤・尾牙抽獎與畫鬼腳分組</title>
+<meta name="description" content="CueWheel 把貼上的名單秒變 100% 離線、投影零廣告的雙螢幕開獎導播台，支援先決 SHA-256 公證指紋、A4 公證書 PDF 與五大玩法。">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-asset-prefix="../assets" data-lang="zh">
+<div class="fiesta-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+<nav class="site-nav">
+<a class="brand" href="./index.html"><img src="../assets/icon.png" width="36" height="36" alt="CueWheel 圖示"><span>CueWheel</span></a>
+<ul class="nav-links">
+<li><a href="./index.html">產品總覽</a></li>
+<li><a href="#showcase">真實介面</a></li>
+<li><a href="#playground">互動遊樂場</a></li>
+<li><a href="#compare">競品對比</a></li>
+<li><a href="#pricing">方案比較</a></li>
+<li><a href="./support.html">支援中心</a></li>
+<li><a href="../verify.html">離線驗算</a></li>
+</ul>
+<div class="nav-right"><div class="lang-switch">
+<a class="lang-btn" href="../en/index.html" data-set-lang="en">English</a>
+<a class="lang-btn active" href="./index.html" data-set-lang="zh">繁體中文</a>
+<a class="lang-btn" href="../ja/index.html" data-set-lang="ja">日本語</a>
+</div></div>
+</nav>
+
+<header class="hero">
+<div class="wrap">
+<div class="hero-grid">
+<div class="hero-copy">
+<div class="hero-badges">
+<span class="pill pill-strong">03A3 晨曦慶典</span>
+<span class="pill">100% 離線</span>
+<span class="pill">投影全程 0 廣告</span>
+<span class="pill">AirPlay / HDMI 雙螢幕導播</span>
+<span class="pill">先決鎖定 SHA-256</span>
+<span class="pill">一次買斷</span>
+</div>
+<h1>貼上名單，手機秒變 <span class="accent-text">零廣告雙螢幕開獎導播台</span>。</h1>
+<p class="lead">一份名單無縫切換五大舞台玩法。抽前第 0 幀先鎖定 SHA-256 承諾指紋，抽完一鍵匯出 A4 公證書與班級座位表 PDF。</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="https://apps.apple.com/app/id6848134397">App Store 下載（iOS）</a>
+<button class="btn btn-play" type="button" data-open-android-modal>Google Play（Android KMP v1.1 規劃中）<span class="btn-badge">v1.1</span></button>
+<a class="btn btn-secondary" href="../verify.html">開啟離線 SHA-256 驗算器 &#8594;</a>
+</div>
+<p class="hero-note">免註冊、免雲端名單、零廣告 SDK、零分析 SDK。免費純淨版永久享有 2 組名單 × 單組最多 40 人。</p>
+<div class="trust-grid">
+<div class="trust-pill"><span>&#127917;</span><span>真・雙螢幕導播分離</span></div>
+<div class="trust-pill"><span>&#128274;</span><span>先決鎖定 SHA-256・零後門</span></div>
+<div class="trust-pill"><span>&#127921;</span><span>一份名單 × 五大玩法</span></div>
+<div class="trust-pill"><span>&#128176;</span><span>一次買斷・軟上限零鎖庫</span></div>
+</div>
+</div>
+<div class="hero-visual">
+<div class="hero-icon-wrap">
+<img src="../assets/icon.png" width="512" height="512" alt="CueWheel 03A3 晨曦慶典八瓣派對轉盤圖示">
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<section id="playground" class="playground-section" data-verify-href="../verify.html" data-lang="zh">
+<div class="wrap">
+<div class="section-head">
+<span class="eyebrow">5 合 1 互動遊樂場</span>
+<h2>直接在這一頁離線試玩開獎舞台</h2>
+<p class="lead">純本機 SVG 與 WebCrypto SHA-256。每次開抽皆於動畫第 0 幀前完成承諾鎖定，送往離線驗算頁立即亮出綠色 VERIFIED OFFLINE。</p>
+</div>
+<div class="pg-body">
+<div class="pg-console">
+<div class="pg-tabs" role="tablist" aria-label="遊樂場模式">
+<button class="pg-tab active" type="button" role="tab" aria-selected="true" data-pg-tab="wheel">&#127921; 花瓣幸運轉盤</button>
+<button class="pg-tab" type="button" role="tab" aria-selected="false" data-pg-tab="ladder">&#129692; 防自抽畫鬼腳</button>
+<button class="pg-tab" type="button" role="tab" aria-selected="false" data-pg-tab="seating">&#129681; 教室 3×4 座位表</button>
+<button class="pg-tab" type="button" role="tab" aria-selected="false" data-pg-tab="drum">典禮彩球滾輪</button>
+</div>
+
+<div class="pg-ctrl" data-pg-ctrl="wheel">
+<p class="ctrl-note">點擊成員膠囊即可切換「今日缺席暫隱」。權重永遠公開透明：每位有效成員中獎機率為 100% / N。</p>
+<div class="chip-row" id="wheelChips"></div>
+<div class="ctrl-row">
+<button class="seg-btn speed-btn" type="button" data-speed="800" aria-pressed="false">極速 0.8s</button>
+<button class="seg-btn speed-btn active" type="button" data-speed="2800" aria-pressed="true">標準 2.8s</button>
+<button class="seg-btn speed-btn" type="button" data-speed="5500" aria-pressed="false">壓軸 5.5s</button>
+<button class="toggle-pill" type="button" id="noRepeatToggle" aria-pressed="false">本輪不重複（K / N）</button>
+<span class="small muted" id="wheelRoundCount">已抽 0 / 8</span>
+</div>
+<div class="ctrl-row">
+<button class="btn btn-primary" type="button" id="spinBtn">&#9654; CUE!</button>
+<button class="btn btn-ghost btn-sm" type="button" id="skipSpin" disabled>跳過</button>
+<button class="btn btn-secondary btn-sm" type="button" id="resetRound">重置本輪</button>
+<button class="btn btn-secondary btn-sm" type="button" data-toggle-dualscreen aria-pressed="false">雙螢幕導播分離預覽</button>
+</div>
+<a class="verify-link" id="wheelVerifyLink" href="../verify.html">送往離線驗算頁核驗 &#8599;</a>
+<p class="pg-status" id="wheelStatus">準備就緒，按下 CUE! 開始</p>
+<p class="ctrl-note mono" id="wheelSeed"></p>
+</div>
+
+<div class="pg-ctrl" data-pg-ctrl="ladder" hidden>
+<p class="ctrl-note">均勻錯排演算法保證交換禮物 0% 自抽到自己。點擊成員膠囊或上方標籤，即時以珊瑚金霓虹光軌追蹤路徑。</p>
+<div class="chip-row" id="ladderChips"></div>
+<div class="ctrl-row">
+<button class="btn btn-primary" type="button" id="ladderRevealAll">全員一鍵揭曉</button>
+<button class="btn btn-secondary btn-sm" type="button" id="ladderReset">重新洗牌鬼腳</button>
+<button class="btn btn-secondary btn-sm" type="button" data-toggle-dualscreen aria-pressed="false">雙螢幕導播分離預覽</button>
+</div>
+<p class="pg-status" id="ladderStatus">點選成員膠囊追蹤霓虹光軌</p>
+</div>
+
+<div class="pg-ctrl" data-pg-ctrl="seating" hidden>
+<p class="ctrl-note">3 列 × 4 欄雙人併桌座位表。一鍵 180° 切換教師講台俯視與學生面向黑板視角，中心對稱翻轉座位且 SHA-256 指紋分毫不變。</p>
+<div class="ctrl-row">
+<button class="btn btn-primary" type="button" id="flipSeating" aria-pressed="false">180° 視角翻轉（教師 &#8644; 學生）</button>
+<button class="btn btn-secondary btn-sm" type="button" id="shuffleSeating">重新洗牌座位</button>
+<button class="btn btn-secondary btn-sm" type="button" data-toggle-dualscreen aria-pressed="false">雙螢幕導播分離預覽</button>
+</div>
+<p class="pg-status" id="seatingStatus">雙層名牌防撞名，兩種視角共用同一不可竄改雜湊。</p>
+</div>
+
+<div class="pg-ctrl" data-pg-ctrl="drum" hidden>
+<p class="ctrl-note">典禮滾輪與彩球開獎，支援多階獎項佇列，每球皆於本機完成 SHA-256 承諾鎖定。</p>
+<div class="ctrl-row">
+<button class="btn btn-primary" type="button" id="drumCueBtn">&#9654; 抽出下一顆彩球</button>
+<button class="btn btn-secondary btn-sm" type="button" id="drumReset">重置獎項佇列</button>
+<button class="btn btn-secondary btn-sm" type="button" data-toggle-dualscreen aria-pressed="false">雙螢幕導播分離預覽</button>
+</div>
+<p class="pg-status">佇列進度：<span id="drumProgress">0 / 3</span></p>
+<p class="ctrl-note">開啟雙螢幕預覽時，手機維持私人導播控台，16:9 外接舞台預覽不含任何後台按鈕或編輯控制項。</p>
+</div>
+</div>
+
+<div class="pg-stage" id="pgStage">
+<div class="pg-panel" data-pg-panel="wheel">
+<span class="stage-tag">16:9 純淨舞台</span>
+<svg class="wheel-svg" id="wheelSvg" viewBox="0 0 360 360" role="img" aria-label="03A3 晨曦慶典八瓣派對轉盤與皇室深藍 C 字鎖環"></svg>
+<div class="stage-result" id="wheelResult">準備就緒，請按 CUE!</div>
+<span class="sha-badge" id="wheelSha">SHA-256: ---</span>
+</div>
+<div class="pg-panel" data-pg-panel="ladder" hidden>
+<span class="stage-tag">16:9 純淨舞台</span>
+<svg class="ladder-svg" id="ladderSvg" viewBox="0 0 560 420" role="img" aria-label="防自抽畫鬼腳爬梯子"></svg>
+<div class="stage-result" id="ladderResult">點選成員膠囊追蹤霓虹光軌</div>
+</div>
+<div class="pg-panel" data-pg-panel="seating" hidden>
+<span class="stage-tag">16:9 純淨舞台</span>
+<div class="seating-wrap">
+<div class="seating-front"><span id="seatingViewLabel">教師講台俯視</span><span id="seatingOrientation">0&deg; &middot; SHA-256</span></div>
+<div id="seatingGrid" class="seating-wrap"></div>
+</div>
+<span class="sha-badge" id="seatingSha">SHA-256: ---</span>
+</div>
+<div class="pg-panel" data-pg-panel="drum" hidden>
+<span class="stage-tag">16:9 純淨舞台</span>
+<svg class="drum-svg" id="drumSvg" viewBox="0 0 360 304" role="img" aria-label="典禮滾輪彩球機"></svg>
+<div class="stage-result" id="drumResult">準備就緒，請按 CUE!</div>
+<span class="sha-badge" id="drumSha">SHA-256: ---</span>
+</div>
+</div>
+</div>
+<textarea id="playground-data" hidden aria-hidden="true">{"prize":"晨曦慶典頭獎","rows":3,"cols":4,"prizes":["頭獎","貳獎","參獎"],"members":[{"id":"1","name":"林怡君","group":"珊瑚組"},{"id":"2","name":"陳柏宇","group":"陽光組"},{"id":"3","name":"王雅婷","group":"薄荷組"},{"id":"4","name":"張家豪","group":"晴空組"},{"id":"5","name":"李欣怡","group":"莓果組"},{"id":"6","name":"黃冠霖","group":"葡萄組"},{"id":"7","name":"吳佩珊","group":"蜜桃組"},{"id":"8","name":"劉承恩","group":"星辰組"}],"strings":{"ready":"準備就緒，請按 CUE!","locked":"已於轉動前鎖定承諾指紋，可隨時送往離線驗算。","win":"得主","selfSafe":"0% 自抽錯排保證","pick":"點選成員膠囊追蹤霓虹光軌","allRevealed":"已揭曉全部 {n} 條路徑","noCandidates":"目前沒有可抽選成員","roundDone":"本輪全員已抽完，請按「重置本輪」。","roundCount":"已抽 {k} / {n}","emptySeat":"空席","teacherView":"教師講台俯視","studentView":"學生面向黑板","ladderNeed":"至少需要 2 位出席成員","drumDone":"全部獎項已抽完，請按重置。"}}</textarea>
+</div>
+</section>
+
+<section class="section" id="showcase">
+<div class="wrap">
+<div class="section-head" data-reveal>
+<span class="eyebrow">真實 App 介面展示</span>
+<h2>4 張原生實機畫面，零假圖、零浮水印</h2>
+<p class="lead">直接擷取自 iOS 原生 App，單語介面純度 100%，每張畫面皆無浮水印。</p>
+</div>
+<div class="shot-grid">
+<article class="shot-card" data-reveal>
+<div class="shot-frame"><img src="../assets/screen-wheel-zh.jpg" width="660" height="1434" loading="lazy" alt="CueWheel 幸運轉盤畫面，誠實權重扇形與即時 SHA-256 徽章"></div>
+<h3>幸運轉盤與雙層名牌防撞名</h3>
+<p>高對比繽紛扇形搭配雙層名牌，同名的尾牙名單也不會認錯人，舞台即時公開精確中獎機率。</p>
+</article>
+<article class="shot-card" data-reveal>
+<div class="shot-frame"><img src="../assets/screen-ladder-zh.jpg" width="660" height="1434" loading="lazy" alt="CueWheel 畫鬼腳畫面，防自抽錯排對應"></div>
+<h3>畫鬼腳・交換禮物零自抽</h3>
+<p>無偏錯排演算法與逐軌跑線揭曉，60 人以上大名單依然清晰好讀，抽到自己機率嚴格為 0%。</p>
+</article>
+<article class="shot-card" data-reveal>
+<div class="shot-frame"><img src="../assets/screen-seating-zh.jpg" width="660" height="1434" loading="lazy" alt="CueWheel 教室 M×N 座位表與 NG 配對設定畫面"></div>
+<h3>教室 M×N 座位表與 NG 配對</h3>
+<p>點擊停用走道格、固定席鎖定、前排優先區與 NG 配對互斥，支援 180° 教師／學生雙視角切換。</p>
+</article>
+<article class="shot-card" data-reveal>
+<div class="shot-frame"><img src="../assets/screen-audit-zh.jpg" width="660" height="1434" loading="lazy" alt="CueWheel 稽核歷史、多階獎項佇列與 A4 公證 PDF 匯出畫面"></div>
+<h3>多階獎項佇列與 A4 公證書</h3>
+<p>多階獎項佇列、3 秒臨時加碼、不在場得主廢票重抽，一鍵匯出無浮水印正式 A4 開獎公證書 PDF。</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section" id="pains">
+<div class="wrap">
+<div class="section-head" data-reveal>
+<span class="eyebrow">美日台競品 6 大真實痛點</span>
+<h2>終結現場投影開獎最容易出事的六個瞬間</h2>
+<p class="lead">從教室點名到百人尾牙春酒，CueWheel 逐一拔除讓主持人在大螢幕前尷尬的結構缺口。</p>
+</div>
+<div class="grid-3 pains-grid">
+<article class="card" data-reveal>
+<div class="card-icon">&#128683;</div>
+<h3>拒絕投影突跳全螢幕爆音廣告</h3>
+<p>全專案零廣告 SDK，投影全程永久純淨；內建 .ambient 背景混音保護，派對背景音樂絕不中斷。</p>
+</article>
+<article class="card" data-reveal>
+<div class="card-icon">&#9878;</div>
+<h3>拒絕作弊內定後門</h3>
+<p>物理無隱藏權重鐵律 I1：等權公開透明，加權比例必於舞台與 A4 公證書完整揭示精確百分比。</p>
+</article>
+<article class="card" data-reveal>
+<div class="card-icon">&#128250;</div>
+<h3>真・AirPlay / HDMI 雙螢幕導播分離</h3>
+<p>告別筆電鏡像把後台刪人、切名單與桌面通知全被台下看光；手機是私人控台，外接大螢幕只輸出純淨舞台。</p>
+</article>
+<article class="card" data-reveal>
+<div class="card-icon">&#128203;</div>
+<h3>雙層名牌＋多編碼 CSV / TSV 匯入</h3>
+<p>相容 Excel 複製貼上、UTF-8、日文 Shift-JIS 與繁中 Big5，雙層名牌徹底根治尾牙同名同姓的混亂。</p>
+</article>
+<article class="card" data-reveal>
+<div class="card-icon">&#128506;</div>
+<h3>NG 配對防吵架排座位＋3 秒臨時加碼</h3>
+<p>教室 M×N 座椅滿足固定席與 NG 配對互斥；尾牙現場可 3 秒臨時加碼抽獎，指定不在場得主重抽並完整留痕。</p>
+</article>
+<article class="card" data-reveal>
+<div class="card-icon">&#127911;</div>
+<h3>離線三語語音唱名＋藍牙簡報筆遠端開抽</h3>
+<p>AVSpeechSynthesizer 完全離線以英、繁中、日語唱名；藍牙簡報筆一鍵觸發 CUE!，iPad 橫向雙欄點名工作台一次看全。</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section" id="engine">
+<div class="wrap">
+<div class="section-head" data-reveal>
+<span class="eyebrow">四層密碼學與雙螢幕架構</span>
+<h2>先決後演與物理隔離，讓公平看得見也驗得出來</h2>
+</div>
+<div class="grid-2">
+<div class="arch-card" data-reveal>
+<h3>Commit-Before-Spin 第 0 幀鎖定流程</h3>
+<p class="small muted">動畫開始前結果已定案封存，後續每一幀只忠實演繹已承諾的開獎結果。</p>
+<div class="arch-diagram">
+<div class="arch-box">硬體級 CSPRNG<br>＋拒絕採樣</div>
+<div class="arch-arrow">&#8594;</div>
+<div class="arch-box navy">第 0 幀 SQLite WAL<br>原子封存 CW1</div>
+</div>
+</div>
+<div class="arch-card" data-reveal>
+<h3>AirPlay / HDMI 雙視窗物理隔離</h3>
+<p class="small muted">外接非互動 UIWindowScene 只接收 16:9 純淨舞台與 SHA-256 指紋，主管控台留在手機。</p>
+<div class="arch-diagram">
+<div class="arch-box coral">手機私人<br>導播控台</div>
+<div class="arch-arrow">&#8594;</div>
+<div class="arch-box navy">外接 16:9<br>純淨舞台</div>
+</div>
+</div>
+</div>
+<div class="flow-steps" style="margin-top:18px">
+<div class="flow-step" data-reveal><strong>SecRandomCopyBytes 搭配拒絕採樣：</strong>消除模數偏差，任何得主皆由硬體級亂數產生。</div>
+<div class="flow-step" data-reveal><strong>第 0 幀 SQLite WAL 原子封存：</strong>動畫播放前即寫入結果、256-bit 種子與標準 CW1 字串。</div>
+<div class="flow-step" data-reveal><strong>雙螢幕非互動舞台輸出：</strong>外接螢幕絕不出現名單編輯、設定、付費牆或私下預覽控制項。</div>
+<div class="flow-step" data-reveal><strong>原生 CoreGraphics A4 PDF 與離線 WebCrypto QR：</strong>任何人都能在離線驗算頁本機重算 SHA-256，名單零上傳。</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="compare">
+<div class="wrap">
+<div class="section-head" data-reveal>
+<span class="eyebrow">競品橫向對比</span>
+<h2>CueWheel 對比傳統免費轉盤 App、日本校園宴會工具與連網公證網頁</h2>
+</div>
+<div class="table-wrap" data-reveal>
+<table class="compare-table">
+<thead>
+<tr><th scope="col">能力面向</th><th scope="col">CueWheel</th><th scope="col">傳統免費轉盤 App</th><th scope="col">日本校園／宴會抽選 App</th><th scope="col">連網網頁轉盤／雲端公證工具</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">投影全程零廣告</th><td class="col-us"><span class="yes">&#10003;</span> 免費與 Pro 皆 0 廣告 SDK</td><td><span class="no">&#10007;</span> 免費版彈全螢幕影音廣告</td><td><span class="no">&#10007;</span> 結算或回首頁跳插頁廣告</td><td><span class="warn">!</span> 網頁邊欄廣告或需穩定連網</td></tr>
+<tr><th scope="row">反訂閱疲勞的一次買斷</th><td class="col-us"><span class="yes">&#10003;</span> 單一非消耗型終身買斷</td><td><span class="no">&#10007;</span> 強推週訂／年訂自動續訂</td><td><span class="warn">!</span> 去廣告內購或廣告牆</td><td><span class="warn">!</span> 雲端方案或廣告頁面</td></tr>
+<tr><th scope="row">AirPlay / HDMI 雙螢幕導播分離</th><td class="col-us"><span class="yes">&#10003;</span> 手機控台 × 大螢幕純淨舞台</td><td><span class="no">&#10007;</span> 僅鏡像導致後台全曝光</td><td><span class="no">&#10007;</span> 僅單機放大畫面</td><td><span class="warn">!</span> 需自備筆電雙視窗設定</td></tr>
+<tr><th scope="row">離線 SHA-256 承諾與 A4 公證書</th><td class="col-us"><span class="yes">&#10003;</span> 先決鎖定＋離線 WebCrypto QR</td><td><span class="no">&#10007;</span> 無密碼學公平證明</td><td><span class="no">&#10007;</span> 無稽核指紋</td><td><span class="warn">!</span> 伺服器端封存需上傳名單</td></tr>
+<tr><th scope="row">百人以上大名單可讀性與五大玩法合一</th><td class="col-us"><span class="yes">&#10003;</span> 大列表自動切典禮滾輪＋五大玩法</td><td><span class="no">&#10007;</span> 扇形字小如螞蟻且僅單一轉盤</td><td><span class="warn">!</span> 畫鬼腳與人數上限偏低</td><td><span class="no">&#10007;</span> 僅網頁轉盤，超過 50 人擁擠</td></tr>
+<tr><th scope="row">教室 M×N 座位表與 180° 雙視角</th><td class="col-us"><span class="yes">&#10003;</span> NG 配對、固定席、雜湊不變</td><td><span class="no">&#10007;</span> 不支援</td><td><span class="warn">!</span> 僅基本換座位洗牌</td><td><span class="no">&#10007;</span> 不支援</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="section" id="pricing">
+<div class="wrap">
+<div class="section-head" data-reveal>
+<span class="eyebrow">透明方案對比</span>
+<h2>免費永久純淨版，或一次買斷終身 Pro</h2>
+<p class="lead">本頁嚴守零寫死金額規範，實際當地價格一律由 App 內 Pro 頁與 Apple 結帳畫面的 StoreKit 2 動態顯示。</p>
+</div>
+<div class="pricing-grid">
+<article class="plan-card" data-reveal>
+<span class="plan-badge">永久免費</span>
+<h3 class="plan-title">CueWheel 免費純淨版</h3>
+<p class="plan-tag">永久免費・0 廣告・五大玩法全開</p>
+<ul class="feature-list">
+<li>常駐 2 組名單 × 單組最多 40 人</li>
+<li>投影全程永久 0 廣告</li>
+<li>五大玩法全開放：幸運轉盤、畫鬼腳、典禮滾輪彩球、教室座位表、多指分組</li>
+<li>單機橫向全螢幕舞台</li>
+<li>單輪不重複（K / N）與一鍵 Reset Round</li>
+<li>美台日三地開箱範本</li>
+<li>舞台即時 SHA-256 承諾指紋</li>
+<li>.cuewheelbak JSON 備份匯入與匯出</li>
+</ul>
+<p class="small muted">軟上限零鎖庫承諾：匯入超過 2 組或 40 人的大備份時，既有名單與稽核歷史 100% 完整保留可讀，絕不截斷刪除；僅於新增第 3 組、啟動大型名單雙屏導播或 PDF 匯出時溫和提示升級 Pro。</p>
+</article>
+<article class="plan-card pro" data-reveal>
+<span class="plan-badge">Pro 終身版</span>
+<h3 class="plan-title">CueWheel Pro 終身專業版</h3>
+<p class="plan-tag">一次買斷・免月費訂閱</p>
+<p class="plan-sku">非消耗型終身買斷 SKU：com.chris.cuewheel.pro.lifetime</p>
+<ul class="feature-list">
+<li>無限組名單與單組 1,000+ 人規模</li>
+<li>AirPlay / HDMI 真・雙螢幕私人導播控台</li>
+<li>多階獎項佇列與不在場廢票重抽台，完整留存稽核歷史</li>
+<li>無浮水印正式 A4 開獎公證書與班級座位表 PDF／CSV 匯出</li>
+<li>自訂舞台橫幅與典禮音效包</li>
+<li>購買鈕旁常駐立即可見的「恢復購買（Restore Purchases）」</li>
+<li>離線狀態下已解鎖 Pro 資格永久優先維持有效</li>
+</ul>
+<p class="small muted">StoreKit 2 會於 App 內 Pro 頁與 Apple 結帳畫面動態顯示當地價格；購買 Pro 絕不影響任何開獎機率。</p>
+</article>
+</div>
+<div class="stack" style="margin-top:22px">
+<div class="banner" data-reveal>
+<div><h3>Guideline 5.3 非博弈免責聲明</h3><p>CueWheel 為純離線隨機選取與分組輔助工具，不提供任何獎品、賭注或金錢交易，購買 Pro 絕不影響抽獎機率。</p></div>
+<span class="pill">純離線工具</span>
+</div>
+<div class="banner navy" data-reveal>
+<div><h3>Data Not Collected 隱私承諾</h3><p>零廣告 SDK、零分析 SDK、免註冊帳號、零雲端名單伺服器。名單、稽核紀錄與備份檔只留在你的裝置上。</p></div>
+<span class="pill">100% 本機儲存</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="open-source-notices">
+<div class="wrap">
+<div class="section-head" data-reveal>
+<span class="eyebrow">開源合規</span>
+<h2>開源軟體授權聲明</h2>
+<p class="lead">CueWheel 隨二進位發佈 13 項開源與公有領域執行期組件。完整逐字授權全文已內建於 App「關於 -&gt; 開源軟體授權聲明」供 100% 離線查閱，並收錄於倉庫檔案 THIRD_PARTY_NOTICES.md。</p>
+</div>
+<div class="card" data-reveal>
+<div class="oss-block">
+<h3>Apache License, Version 2.0</h3>
+<ul>
+<li><strong>Kotlin Standard Library 與 Kotlin/Native Runtime 2.2.10</strong>（含 Google Guava 與 Google GWT 段落）— Copyright 2010-2024 JetBrains s.r.o. and Kotlin Programming Language contributors</li>
+<li><strong>Kotlinx Coroutines 1.10.2</strong> — JetBrains s.r.o.</li>
+<li><strong>Kotlinx Atomicfu 0.26.1</strong> — JetBrains s.r.o.</li>
+<li><strong>Kotlinx Datetime 0.6.2</strong> — JetBrains s.r.o.</li>
+<li><strong>Kotlinx Serialization 1.8.1</strong> — JetBrains s.r.o.</li>
+<li><strong>JetBrains Annotations 23.0.0</strong> — JetBrains s.r.o.</li>
+<li><strong>AndroidX SQLite Bundled 與 Core 2.6.2</strong> — Copyright (C) The Android Open Source Project</li>
+<li><strong>AndroidX Annotation 1.9.1</strong> — Copyright (C) The Android Open Source Project</li>
+</ul>
+<h3>BSD 3-Clause License</h3>
+<ul>
+<li><strong>ThreeTen-Backport / JSR-310（kotlin.time）</strong> — Copyright (c) 2007-present, Stephen Colebourne 與 Michael Nascimento Santos</li>
+<li><strong>GNU libbacktrace</strong> — Copyright (C) 2012-2016 Free Software Foundation, Inc.</li>
+</ul>
+<h3>BSD 2-Clause License</h3>
+<ul>
+<li><strong>MPMC Bounded Queue</strong> — Copyright (c) 2010-2011, Dmitry Vyukov</li>
+</ul>
+<h3>Boost Software License 1.0</h3>
+<ul>
+<li><strong>Boost Hash 與數學工具</strong> — Copyright 2005-2014 Daniel James；Copyright 2001 Eric Ford 與 Hubert Holin</li>
+</ul>
+<h3>Public Domain（SQLite Blessing）</h3>
+<ul>
+<li><strong>SQLite C Database Engine 3.50.1</strong> — Dedicated to the Public Domain by D. Richard Hipp and the SQLite authors</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<div class="modal-backdrop" id="android-modal" hidden>
+<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="android-modal-title">
+<h2 id="android-modal-title">Android KMP v1.1 路線圖</h2>
+<p>CueWheel v1.0 優先於 iOS 首發，採用 SwiftUI 原生雙螢幕舞台。共享 Kotlin Multiplatform 核心（拒絕採樣亂數引擎、錯排演算法、座位約束與 CW1 雜湊）已為 v1.1 規劃的 Android Jetpack Compose 版本做好零重工複用準備。</p>
+<ul>
+<li>同樣 100% 離線、零廣告、Data Not Collected 架構</li>
+<li>同樣五大玩法與 CSV 及 Unicode 名單匯入</li>
+<li>同樣先決鎖定 SHA-256 驗算契約</li>
+</ul>
+<p class="small muted">目前尚無 Android 商店上架版本，本視窗僅為產品路線圖資訊預覽。</p>
+<button class="btn btn-primary" type="button" data-close-modal>關閉</button>
+</div>
+</div>
+
+<footer class="site-footer">
+<div class="footer-grid">
+<div>
+<div class="footer-brand"><img src="../assets/icon.png" width="32" height="32" alt="CueWheel 圖示"><span>CueWheel</span></div>
+<p class="small muted">貼上名單，投影純淨舞台。100% 離線、投影全程零廣告、Data Not Collected、一次買斷・免月費訂閱。</p>
+<p class="small">客服信箱：<a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
+</div>
+<div class="footer-col">
+<h4>產品導覽</h4>
+<ul>
+<li><a href="./index.html#playground">互動開獎遊樂場</a></li>
+<li><a href="./index.html#showcase">4 卡真實介面</a></li>
+<li><a href="./index.html#compare">競品橫向對比</a></li>
+<li><a href="./index.html#pricing">免費 vs Pro</a></li>
+<li><a href="./index.html#open-source-notices">開源授權聲明</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>支援與法務</h4>
+<ul>
+<li><a href="./support.html">支援中心與 FAQ</a></li>
+<li><a href="./privacy.html">隱私權政策</a></li>
+<li><a href="./terms.html">服務條款與 EULA</a></li>
+<li><a href="../verify.html">離線 SHA-256 驗算</a></li>
+<li><a href="https://github.com/aomeios/cuewheel/issues">GitHub Issues</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom"><span>Copyright 2026 CueWheel。純離線非博弈工具。</span><span>客服信箱：<a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

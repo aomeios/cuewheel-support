@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+<title>CueWheel 官方支援與常見問題 — 離線抽籤舞台協助</title>
+<meta name="description" content="CueWheel 官方支援中心：一鍵預填診斷信件、複製客服信箱，以及 AirPlay 雙螢幕、CSV 編碼匯入、畫鬼腳防自抽、教室座位表與離線 SHA-256 驗算等 8 題實戰 FAQ。">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-asset-prefix="../assets" data-lang="zh">
+<div class="fiesta-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+<nav class="site-nav">
+<a class="brand" href="./index.html"><img src="../assets/icon.png" width="36" height="36" alt="CueWheel 圖示"><span>CueWheel</span></a>
+<ul class="nav-links">
+<li><a href="./index.html">產品總覽</a></li>
+<li><a href="./index.html#showcase">真實介面</a></li>
+<li><a href="./index.html#playground">互動遊樂場</a></li>
+<li><a href="./support.html">支援中心</a></li>
+<li><a href="./privacy.html">隱私權政策</a></li>
+<li><a href="./terms.html">服務條款</a></li>
+<li><a href="../verify.html">離線驗算</a></li>
+</ul>
+<div class="nav-right"><div class="lang-switch">
+<a class="lang-btn" href="../en/support.html" data-set-lang="en">English</a>
+<a class="lang-btn active" href="./support.html" data-set-lang="zh">繁體中文</a>
+<a class="lang-btn" href="../ja/support.html" data-set-lang="ja">日本語</a>
+</div></div>
+</nav>
+
+<header class="page-hero">
+<div class="wrap">
+<span class="eyebrow">官方支援中心</span>
+<h1>CueWheel 支援與常見問題</h1>
+<p class="lead">尾牙春酒現場投影、教室席替え排座位，或需要核驗離線公證指紋嗎？先寄出預填診斷信件，或用下方關鍵字即時過濾 8 題核心實戰解答。</p>
+</div>
+</header>
+
+<main class="wrap">
+<section class="section" style="padding-top:8px">
+<div class="contact-grid">
+<article class="card mail-card">
+<h2>免登入一鍵預填診斷信件</h2>
+<p>點擊按鈕即自動為您填好寄給 <strong>aomeios.support@gmail.com</strong> 的客服信件，內含基本診斷欄位，協助我們更快定位問題。在您按下郵件 App 的傳送前，不會有任何內容被送出去。</p>
+<a class="btn btn-primary" href="mailto:aomeios.support@gmail.com" data-diagnostic-mail data-subject="CueWheel 客服診斷信" data-body="您好，CueWheel 支援團隊：&#10;&#10;請協助描述遇到的狀況：&#10;- 裝置型號與 iOS 版本：&#10;- App 版本與介面語言（繁體中文／English／日本語）：&#10;- 使用模式（轉盤／畫鬼腳／典禮滾輪彩球／教室座位表／多指分組）：&#10;- 問題重現步驟：&#10;- 預期結果與實際結果：&#10;- 問題發生在離線狀態，或連接 AirPlay／HDMI 雙螢幕導播時？&#10;&#10;謝謝！">寄出預填診斷信件</a>
+<button class="btn btn-secondary" type="button" data-copy-email data-toast="已複製客服信箱：aomeios.support@gmail.com">一鍵複製客服信箱</button>
+<p class="small muted">直接來信：<a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
+</article>
+<article class="card mail-card">
+<h2>離線驗算頁快捷入口與 GitHub Issues</h2>
+<p>任何開獎都能在完全離線的瀏覽器中核驗：貼上 CW1 字串或載入 .cuewheelbak 備份檔，WebCrypto 會在本機重算 SHA-256 並比對公證指紋。</p>
+<div class="row-wrap">
+<a class="btn btn-primary" href="../verify.html">開啟離線 SHA-256 驗算頁</a>
+<a class="btn btn-secondary" href="https://github.com/aomeios/cuewheel/issues">GitHub Issues</a>
+</div>
+<p class="small muted">免註冊帳號。請勿在公開 issue 張貼真實名單或個資，僅提供合成範例或 CW1 指紋即可。</p>
+</article>
+</div>
+</section>
+
+<section class="section" id="faq">
+<div class="section-head">
+<span class="eyebrow">實戰解答</span>
+<h2>8 題核心實戰 FAQ</h2>
+<p class="lead">輸入關鍵字即時過濾：AirPlay、CSV、座位表、畫鬼腳、備份、驗算、恢復購買。</p>
+</div>
+<div class="faq-search-wrap">
+<input class="faq-search" id="faq-search" type="search" placeholder="輸入關鍵字即時過濾 FAQ…" aria-label="輸入關鍵字過濾 FAQ">
+</div>
+<div class="faq-list">
+<details class="faq-item">
+<summary>1. 如何啟動 AirPlay 或 HDMI 雙螢幕導播模式？</summary>
+<p>透過 AirPlay 螢幕鏡像，或使用 USB-C／Lightning HDMI 轉接線將 iPhone／iPad 連接電視或投影機。CueWheel 會自動偵測外接 UIWindowScene 並分離導播：手機維持私人導播控台，外接 16:9 純淨舞台只顯示轉盤、畫鬼腳、座位表或典禮彩球與 SHA-256 指紋，絕不外洩名單編輯、設定、付費牆或私下預覽按鈕。</p>
+</details>
+<details class="faq-item">
+<summary>2. 如何從 Excel、CSV 或 TSV 匯入名單？支援 Shift-JIS 與 Big5 嗎？</summary>
+<p>可直接從 Excel、Numbers 或備忘錄複製整欄貼上，或匯入 .csv／.tsv 檔案。CueWheel 會自動辨識 UTF-8、日文 Shift-JIS 與繁體中文 Big5 編碼，對應座號、姓名與選填權重欄位；雙層名牌能清楚區分同名同姓成員，尾牙與春酒點名不再混淆。</p>
+</details>
+<details class="faq-item">
+<summary>3. 尾牙老闆臨時加碼獎項，或得主不在現場可以重抽嗎？</summary>
+<p>可以。Pro 版的多階獎項佇列可於約 3 秒內臨時新增加碼獎項並無縫續抽，不必重建名單。若抽中的得主不在場，可將該票註記為不在場廢票並重抽；原始得主與廢票重抽紀錄都會完整保留在本機稽核歷史，方便福委與主持人核對。</p>
+</details>
+<details class="faq-item">
+<summary>4. 教室 M×N 座位表如何處理走道、固定席與 NG 配對？</summary>
+<p>先設定列數與欄數，點擊任一格即可停用走道或空桌；可鎖定固定席並開啟前排優先區，再設定 NG 配對互斥以避免吵架。手動換位會保留並加註說明。按下 180° 視角翻轉即可切換教師講台俯視與學生面向黑板視角，中心對稱座位對應與 SHA-256 指紋完全不變，完成席替え排座位後可直接輸出正式座位表。</p>
+</details>
+<details class="faq-item">
+<summary>5. 畫鬼腳（爬梯子）如何保證交換禮物零自抽？自訂配比會公開嗎？</summary>
+<p>開啟交換禮物防自抽模式時，畫鬼腳採用均勻錯排演算法，在所有合法錯排排列中等機率抽樣，每位有效成員抽到自己的機率嚴格為 0%。若於轉盤設定自訂權重配比，CueWheel 嚴禁隱藏權重，扇形比例、精確中獎百分比與完整公證內容都會誠實顯示於舞台與 A4 公證書。</p>
+</details>
+<details class="faq-item">
+<summary>6. 免費純淨版匯入超額大備份會不會被鎖庫或刪除？</summary>
+<p>不會。免費純淨版常駐 2 組名單 × 每組最多 40 人，五大玩法全開且永久 0 廣告。若匯入超過 2 組或超過 40 人的 .cuewheelbak 備份檔，所有既有名單與稽核紀錄皆 100% 完整保留且可查閱，絕不截斷或刪除；僅在新增第 3 組、啟動 40 人以上大型抽選、雙螢幕導播或匯出 PDF 時，才會溫和提示一次買斷升級 Pro。</p>
+</details>
+<details class="faq-item">
+<summary>7. QR 離線 SHA-256 驗算頁如何運作？</summary>
+<p>每次開抽前第 0 幀會先封存標準 CW1 字串。A4 公證書與 App 內的 QR 連結把內容放在靜態驗算頁的 # 片段之後，URL 片段永不送往伺服器。任何人開啟 verify.html 貼上 CW1 字串或載入 .cuewheelbak 備份檔，WebCrypto 便會在本機重算 SHA-256：完全相符顯示綠色 VERIFIED OFFLINE，若有任一字元遭竄改則顯示 TAMPERED / MISMATCH。</p>
+</details>
+<details class="faq-item">
+<summary>8. 換機後如何恢復購買（Restore Purchases）？</summary>
+<p>Pro 為單一非消耗型終身買斷（SKU：com.chris.cuewheel.pro.lifetime），免月費訂閱、無自動續訂。換新裝置後，以同一顆 Apple ID 登入，開啟 Pro 頁面並點擊購買鈕旁常駐的「恢復購買（Restore Purchases）」，StoreKit 2 會驗證資格。已於離線封存之 Pro 資格永久優先維持有效，僅於收到 StoreKit 明確退款撤銷時才解除。</p>
+</details>
+</div>
+<p class="faq-empty" hidden>找不到符合的 FAQ，請換個關鍵字，或直接寄信至 aomeios.support@gmail.com。</p>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="footer-grid">
+<div>
+<div class="footer-brand"><img src="../assets/icon.png" width="32" height="32" alt="CueWheel 圖示"><span>CueWheel</span></div>
+<p class="small muted">100% 離線開獎舞台。投影全程零廣告。Data Not Collected。一次買斷・免月費訂閱。</p>
+<p class="small">客服信箱：<a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
+</div>
+<div class="footer-col">
+<h4>產品導覽</h4>
+<ul>
+<li><a href="./index.html#playground">互動開獎遊樂場</a></li>
+<li><a href="./index.html#showcase">4 卡真實介面</a></li>
+<li><a href="./index.html#compare">競品橫向對比</a></li>
+<li><a href="./index.html#pricing">免費 vs Pro</a></li>
+<li><a href="./index.html#open-source-notices">開源授權聲明</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>支援與法務</h4>
+<ul>
+<li><a href="./support.html">支援中心與 FAQ</a></li>
+<li><a href="./privacy.html">隱私權政策</a></li>
+<li><a href="./terms.html">服務條款與 EULA</a></li>
+<li><a href="../verify.html">離線 SHA-256 驗算</a></li>
+<li><a href="https://github.com/aomeios/cuewheel/issues">GitHub Issues</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom"><span>Copyright 2026 CueWheel。純離線非博弈工具。</span><span>客服信箱：<a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+<title>CueWheel：広告なしオフラインルーレット・あみだくじ抽選</title>
+<meta name="description" content="CueWheel は名簿を貼るだけで 100% オフライン・投影中広告ゼロの二画面抽選ステージに変身。SHA-256 事前確定指紋と A4 証明書 PDF、五つの遊び方を搭載。">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-asset-prefix="../assets" data-lang="ja">
+<div class="fiesta-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+<nav class="site-nav">
+<a class="brand" href="./index.html"><img src="../assets/icon.png" width="36" height="36" alt="CueWheel アイコン"><span>CueWheel</span></a>
+<ul class="nav-links">
+<li><a href="./index.html">概要</a></li>
+<li><a href="#showcase">実機画面</a></li>
+<li><a href="#playground">体験プレイグラウンド</a></li>
+<li><a href="#compare">競合比較</a></li>
+<li><a href="#pricing">料金プラン</a></li>
+<li><a href="./support.html">サポート</a></li>
+<li><a href="../verify.html">オフライン検証</a></li>
+</ul>
+<div class="nav-right"><div class="lang-switch">
+<a class="lang-btn" href="../en/index.html" data-set-lang="en">English</a>
+<a class="lang-btn" href="../zh/index.html" data-set-lang="zh">繁體中文</a>
+<a class="lang-btn active" href="./index.html" data-set-lang="ja">日本語</a>
+</div></div>
+</nav>
+
+<header class="hero">
+<div class="wrap">
+<div class="hero-grid">
+<div class="hero-copy">
+<div class="hero-badges">
+<span class="pill pill-strong">03A3 サンライズ・フィエスタ</span>
+<span class="pill">100% オフライン</span>
+<span class="pill">投影中ずっと広告ゼロ</span>
+<span class="pill">AirPlay / HDMI 二画面進行</span>
+<span class="pill">開始前 SHA-256 確定</span>
+<span class="pill">買い切り</span>
+</div>
+<h1>名簿を貼れば、スマホが一瞬で <span class="accent-text">広告なし二画面抽選ステージ</span>に。</h1>
+<p class="lead">一つの名簿で五つの舞台モードを即切替。再生第 0 フレーム前に SHA-256 コミット指紋を確定し、抽選後は A4 抽選証明書とクラス座席表 PDF を一括出力できます。</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="https://apps.apple.com/app/id6848134397">App Store でダウンロード（iOS）</a>
+<button class="btn btn-play" type="button" data-open-android-modal>Google Play（Android KMP v1.1 計画中）<span class="btn-badge">v1.1</span></button>
+<a class="btn btn-secondary" href="../verify.html">オフライン SHA-256 検証を開く &#8594;</a>
+</div>
+<p class="hero-note">登録不要・クラウド名簿なし・広告 SDK ゼロ・分析 SDK ゼロ。無料クリーン版は常設 2 組 × 各最大 40 名まで永久無料。</p>
+<div class="trust-grid">
+<div class="trust-pill"><span>&#127917;</span><span>本格二画面プレゼンター分離</span></div>
+<div class="trust-pill"><span>&#128274;</span><span>開始前 SHA-256 確定・裏口ゼロ</span></div>
+<div class="trust-pill"><span>&#127921;</span><span>一つの名簿 × 五つの遊び方</span></div>
+<div class="trust-pill"><span>&#128176;</span><span>買い切り・ソフト上限でデータ人質ゼロ</span></div>
+</div>
+</div>
+<div class="hero-visual">
+<div class="hero-icon-wrap">
+<img src="../assets/icon.png" width="512" height="512" alt="CueWheel 03A3 サンライズ・フィエスタ 八枚花びらルーレット アイコン">
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<section id="playground" class="playground-section" data-verify-href="../verify.html" data-lang="ja">
+<div class="wrap">
+<div class="section-head">
+<span class="eyebrow">5-in-1 体験プレイグラウンド</span>
+<h2>このページ内でオフライン抽選ステージを今すぐ体験</h2>
+<p class="lead">ローカル SVG と WebCrypto SHA-256 だけで動作。毎回の抽選は開始第 0 フレーム前にコミットを確定し、検証ページへ渡すと緑の VERIFIED OFFLINE が即表示されます。</p>
+</div>
+<div class="pg-body">
+<div class="pg-console">
+<div class="pg-tabs" role="tablist" aria-label="プレイグラウンドのモード">
+<button class="pg-tab active" type="button" role="tab" aria-selected="true" data-pg-tab="wheel">&#127921; 八枚花びらルーレット</button>
+<button class="pg-tab" type="button" role="tab" aria-selected="false" data-pg-tab="ladder">&#129692; 自分除外あみだくじ</button>
+<button class="pg-tab" type="button" role="tab" aria-selected="false" data-pg-tab="seating">&#129681; 教室 3×4 座席表</button>
+<button class="pg-tab" type="button" role="tab" aria-selected="false" data-pg-tab="drum">式典ドラム抽選</button>
+</div>
+
+<div class="pg-ctrl" data-pg-ctrl="wheel">
+<p class="ctrl-note">メンバーのチップを押すと「本日欠席・一時非表示」を切替。重みは常に公開公平：有効メンバー各 100% / N の等確率です。</p>
+<div class="chip-row" id="wheelChips"></div>
+<div class="ctrl-row">
+<button class="seg-btn speed-btn" type="button" data-speed="800" aria-pressed="false">高速 0.8s</button>
+<button class="seg-btn speed-btn active" type="button" data-speed="2800" aria-pressed="true">標準 2.8s</button>
+<button class="seg-btn speed-btn" type="button" data-speed="5500" aria-pressed="false">大トリ 5.5s</button>
+<button class="toggle-pill" type="button" id="noRepeatToggle" aria-pressed="false">今ラウンド重複なし（K / N）</button>
+<span class="small muted" id="wheelRoundCount">0 / 8 回抽選済</span>
+</div>
+<div class="ctrl-row">
+<button class="btn btn-primary" type="button" id="spinBtn">&#9654; CUE!</button>
+<button class="btn btn-ghost btn-sm" type="button" id="skipSpin" disabled>スキップ</button>
+<button class="btn btn-secondary btn-sm" type="button" id="resetRound">ラウンド初期化</button>
+<button class="btn btn-secondary btn-sm" type="button" data-toggle-dualscreen aria-pressed="false">二画面プレゼンター分離プレビュー</button>
+</div>
+<a class="verify-link" id="wheelVerifyLink" href="../verify.html">オフライン検証ページへ送る &#8599;</a>
+<p class="pg-status" id="wheelStatus">準備完了。CUE! を押してください</p>
+<p class="ctrl-note mono" id="wheelSeed"></p>
+</div>
+
+<div class="pg-ctrl" data-pg-ctrl="ladder" hidden>
+<p class="ctrl-note">均等な完全錯列アルゴリズムでプレゼント交換の自分当たり 0% を保証。メンバーチップまたは上部ラベルを押すと、コーラルゴールドのネオン軌道で経路を追跡表示します。</p>
+<div class="chip-row" id="ladderChips"></div>
+<div class="ctrl-row">
+<button class="btn btn-primary" type="button" id="ladderRevealAll">全員の経路を一括公開</button>
+<button class="btn btn-secondary btn-sm" type="button" id="ladderReset">あみだを再生成</button>
+<button class="btn btn-secondary btn-sm" type="button" data-toggle-dualscreen aria-pressed="false">二画面プレゼンター分離プレビュー</button>
+</div>
+<p class="pg-status" id="ladderStatus">メンバーチップを押してネオン軌道を追跡</p>
+</div>
+
+<div class="pg-ctrl" data-pg-ctrl="seating" hidden>
+<p class="ctrl-note">3 列 × 4 列の二人掛け机座席表。180° 一発切替で教卓俯瞰ビューと黒板向き生徒ビューを往来しても、中心対称の座席配置と SHA-256 指紋は一切変わりません。</p>
+<div class="ctrl-row">
+<button class="btn btn-primary" type="button" id="flipSeating" aria-pressed="false">180° 視点反転（先生 &#8644; 生徒）</button>
+<button class="btn btn-secondary btn-sm" type="button" id="shuffleSeating">座席を再シャッフル</button>
+<button class="btn btn-secondary btn-sm" type="button" data-toggle-dualscreen aria-pressed="false">二画面プレゼンター分離プレビュー</button>
+</div>
+<p class="pg-status" id="seatingStatus">二層ネームプレートで同姓同名も安心。両視点で同一の改ざん不能ハッシュを共有します。</p>
+</div>
+
+<div class="pg-ctrl" data-pg-ctrl="drum" hidden>
+<p class="ctrl-note">式典ドラム＆ボール抽選。多段階の賞品キューに対応し、すべての球を端末内で SHA-256 コミット確定します。</p>
+<div class="ctrl-row">
+<button class="btn btn-primary" type="button" id="drumCueBtn">&#9654; 次の球を抽選</button>
+<button class="btn btn-secondary btn-sm" type="button" id="drumReset">賞品キュー初期化</button>
+<button class="btn btn-secondary btn-sm" type="button" data-toggle-dualscreen aria-pressed="false">二画面プレゼンター分離プレビュー</button>
+</div>
+<p class="pg-status">キュー進捗：<span id="drumProgress">0 / 3</span></p>
+<p class="ctrl-note">二画面プレビュー中はスマホが手元専用ディレクター卓、16:9 外部ステージには操作ボタンや編集項目が一切表示されません。</p>
+</div>
+</div>
+
+<div class="pg-stage" id="pgStage">
+<div class="pg-panel" data-pg-panel="wheel">
+<span class="stage-tag">16:9 クリーンステージ</span>
+<svg class="wheel-svg" id="wheelSvg" viewBox="0 0 360 360" role="img" aria-label="03A3 サンライズ・フィエスタ 八枚花びらルーレットとロイヤルネイビー C ロックリング"></svg>
+<div class="stage-result" id="wheelResult">準備完了。CUE! を押してください</div>
+<span class="sha-badge" id="wheelSha">SHA-256: ---</span>
+</div>
+<div class="pg-panel" data-pg-panel="ladder" hidden>
+<span class="stage-tag">16:9 クリーンステージ</span>
+<svg class="ladder-svg" id="ladderSvg" viewBox="0 0 560 420" role="img" aria-label="自分除外あみだくじ"></svg>
+<div class="stage-result" id="ladderResult">メンバーチップを押してネオン軌道を追跡</div>
+</div>
+<div class="pg-panel" data-pg-panel="seating" hidden>
+<span class="stage-tag">16:9 クリーンステージ</span>
+<div class="seating-wrap">
+<div class="seating-front"><span id="seatingViewLabel">教卓俯瞰ビュー</span><span id="seatingOrientation">0&deg; &middot; SHA-256</span></div>
+<div id="seatingGrid" class="seating-wrap"></div>
+</div>
+<span class="sha-badge" id="seatingSha">SHA-256: ---</span>
+</div>
+<div class="pg-panel" data-pg-panel="drum" hidden>
+<span class="stage-tag">16:9 クリーンステージ</span>
+<svg class="drum-svg" id="drumSvg" viewBox="0 0 360 304" role="img" aria-label="式典ドラム抽選機"></svg>
+<div class="stage-result" id="drumResult">準備完了。CUE! を押してください</div>
+<span class="sha-badge" id="drumSha">SHA-256: ---</span>
+</div>
+</div>
+</div>
+<textarea id="playground-data" hidden aria-hidden="true">{"prize":"サンライズ・フィエスタ 大賞","rows":3,"cols":4,"prizes":["大賞","準大賞","第三賞"],"members":[{"id":"1","name":"佐藤 美咲","group":"コーラル組"},{"id":"2","name":"鈴木 健太","group":"サンシャイン組"},{"id":"3","name":"高橋 葵","group":"ミント組"},{"id":"4","name":"田中 陽翔","group":"スカイ組"},{"id":"5","name":"伊藤 結衣","group":"ベリー組"},{"id":"6","name":"渡辺 大輝","group":"グレープ組"},{"id":"7","name":"山本 さくら","group":"ピーチ組"},{"id":"8","name":"中村 蓮","group":"スター組"}],"strings":{"ready":"準備完了。CUE! を押してください","locked":"回転前にコミット指紋を確定済み。いつでもオフライン検証できます。","win":"当選","selfSafe":"自分当たり 0% の錯列保証","pick":"メンバーチップを押してネオン軌道を追跡","allRevealed":"全 {n} 本の経路を公開しました","noCandidates":"抽選可能なメンバーがいません","roundDone":"全員抽選済みです。「ラウンド初期化」を押してください。","roundCount":"{k} / {n} 回抽選済","emptySeat":"空席","teacherView":"教卓俯瞰ビュー","studentView":"黒板向き生徒ビュー","ladderNeed":"有効メンバーが 2 名以上必要です","drumDone":"全賞品を抽選済みです。初期化してください。"}}</textarea>
+</div>
+</section>
+
+<section class="section" id="showcase">
+<div class="wrap">
+<div class="section-head" data-reveal>
+<span class="eyebrow">実機アプリ画面</span>
+<h2>実機キャプチャ 4 枚、モックアップなし・透かしゼロ</h2>
+<p class="lead">iOS ネイティブアプリから直接取得。単一言語の画面純度 100%、全画面に透かしはありません。</p>
+</div>
+<div class="shot-grid">
+<article class="shot-card" data-reveal>
+<div class="shot-frame"><img src="../assets/screen-wheel-ja.jpg" width="660" height="1434" loading="lazy" alt="CueWheel ルーレット画面。公正な重み付き扇形と即時 SHA-256 バッジ"></div>
+<h3>ルーレットと二層ネームプレート</h3>
+<p>高コントラストの扇形と二層ネームプレートで同姓同名の忘年会名簿でも迷わず、当選確率を正確に公開します。</p>
+</article>
+<article class="shot-card" data-reveal>
+<div class="shot-frame"><img src="../assets/screen-ladder-ja.jpg" width="660" height="1434" loading="lazy" alt="CueWheel あみだくじ画面。自分除外の錯列対応"></div>
+<h3>あみだくじ・自分当たりゼロ</h3>
+<p>偏りのない完全錯列と一本ずつのネオン追跡演出。60 名超の大名簿でも見やすく、自分に当たる確率は厳密に 0% です。</p>
+</article>
+<article class="shot-card" data-reveal>
+<div class="shot-frame"><img src="../assets/screen-seating-ja.jpg" width="660" height="1434" loading="lazy" alt="CueWheel 教室 M×N 座席表と NG ペア設定画面"></div>
+<h3>席替え M×N 座席表と NG ペア</h3>
+<p>通路の無効席、固定席、前列優先、NG ペア互斥に対応し、教卓俯瞰と黒板向きの 180° 視点反転もワンタップ。</p>
+</article>
+<article class="shot-card" data-reveal>
+<div class="shot-frame"><img src="../assets/screen-audit-ja.jpg" width="660" height="1434" loading="lazy" alt="CueWheel 監査履歴・多段階賞品キュー・A4 証明書 PDF 出力画面"></div>
+<h3>多段階賞品キューと A4 証明書</h3>
+<p>多段階賞品キュー、3 秒サプライズ追加賞、欠席当選者の無効票再抽選、透かしなし公式 A4 抽選証明書 PDF 出力。</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section" id="pains">
+<div class="wrap">
+<div class="section-head" data-reveal>
+<span class="eyebrow">米・日・台 競合の 6 大リアル痛点</span>
+<h2>会場投影の抽選で冷や汗をかく六つの瞬間を終わらせる</h2>
+<p class="lead">教室の点名から百人規模の忘年会・新年会まで、大画面の前で進行役が困る構造的欠陥を一つずつ解消しました。</p>
+</div>
+<div class="grid-3 pains-grid">
+<article class="card" data-reveal>
+<div class="card-icon">&#128683;</div>
+<h3>投影中の突然の全画面広告を拒否</h3>
+<p>プロジェクト全体で広告 SDK ゼロ。投影は永久にクリーンで、.ambient の背景ミックス保護によりパーティ BGM も途切れません。</p>
+</article>
+<article class="card" data-reveal>
+<div class="card-icon">&#9878;</div>
+<h3>イカサマ機能ゼロ・隠れ重み拒否</h3>
+<p>物理的不変量 I1 で隠れた重み付けを禁止。等確率は公開、重み付き設定もステージと A4 証明書に正確な確率％を明記します。</p>
+</article>
+<article class="card" data-reveal>
+<div class="card-icon">&#128250;</div>
+<h3>本格 AirPlay / HDMI 二画面分離</h3>
+<p>ノート PC ミラーリングで名簿編集や通知が筒抜けになる時代を終焉。スマホは手元専用コンソール、外部画面はクリーンな舞台だけ。</p>
+</article>
+<article class="card" data-reveal>
+<div class="card-icon">&#128203;</div>
+<h3>二層ネームプレート＋多文字コード CSV / TSV 取込</h3>
+<p>Excel 貼付、UTF-8、日本語 Shift-JIS、繁体字中国語 Big5 に対応。二層ネームプレートで忘年会の同姓同名混乱を根本解決。</p>
+</article>
+<article class="card" data-reveal>
+<div class="card-icon">&#128506;</div>
+<h3>NG ペアで喧嘩防止席替え＋3 秒サプライズ</h3>
+<p>教室 M×N 座席は固定席と NG ペア互斥を厳守。忘年会では 3 秒サプライズ追加賞や不在当選者の無効票再抽選を履歴ごと記録。</p>
+</article>
+<article class="card" data-reveal>
+<div class="card-icon">&#127911;</div>
+<h3>オフライン三語音声読み上げ＋Bluetooth リモコン</h3>
+<p>AVSpeechSynthesizer が英・繁中・日本語を完全オフライン読み上げ。Bluetooth プレゼンターリモコンで CUE! 起動、iPad 横向き二列名簿ワークスペース。</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section" id="engine">
+<div class="wrap">
+<div class="section-head" data-reveal>
+<span class="eyebrow">四層暗号技術と二画面アーキテクチャ</span>
+<h2>開始前確定と物理分離で、公平性を目で見て検証できる</h2>
+</div>
+<div class="grid-2">
+<div class="arch-card" data-reveal>
+<h3>Commit-Before-Spin 第 0 フレーム確定フロー</h3>
+<p class="small muted">アニメーション開始前に結果を確定封存。以降の全フレームは確定済み結果を忠実に演出するだけです。</p>
+<div class="arch-diagram">
+<div class="arch-box">ハードウェア CSPRNG<br>＋棄却サンプリング</div>
+<div class="arch-arrow">&#8594;</div>
+<div class="arch-box navy">第 0 フレーム SQLite WAL<br>CW1 原子封存</div>
+</div>
+</div>
+<div class="arch-card" data-reveal>
+<h3>AirPlay / HDMI 二ウィンドウ物理分離</h3>
+<p class="small muted">外部の非対話型 UIWindowScene には 16:9 クリーンステージと SHA-256 指紋だけを出力します。</p>
+<div class="arch-diagram">
+<div class="arch-box coral">スマホ専用<br>ディレクター卓</div>
+<div class="arch-arrow">&#8594;</div>
+<div class="arch-box navy">外部 16:9<br>クリーンステージ</div>
+</div>
+</div>
+</div>
+<div class="flow-steps" style="margin-top:18px">
+<div class="flow-step" data-reveal><strong>SecRandomCopyBytes と棄却サンプリング：</strong>剰余バイアスを排除し、ハードウェア乱数で当選者を決定。</div>
+<div class="flow-step" data-reveal><strong>第 0 フレーム SQLite WAL 原子封存：</strong>再生前に結果・256-bit シード・標準 CW1 文字列を書き込み。</div>
+<div class="flow-step" data-reveal><strong>二画面・非対話ステージ出力：</strong>外部画面に名簿編集・設定・課金画面・手元プレビュー操作を一切表示しません。</div>
+<div class="flow-step" data-reveal><strong>ネイティブ CoreGraphics A4 PDF とオフライン WebCrypto QR：</strong>誰でも検証ページで SHA-256 を端末内再計算。名簿アップロード不要。</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="compare">
+<div class="wrap">
+<div class="section-head" data-reveal>
+<span class="eyebrow">競合比較表</span>
+<h2>CueWheel vs 従来無料ルーレットアプリ・日本校園宴会ツール・ネット接続型公証サイト</h2>
+</div>
+<div class="table-wrap" data-reveal>
+<table class="compare-table">
+<thead>
+<tr><th scope="col">機能軸</th><th scope="col">CueWheel</th><th scope="col">従来の無料ルーレットアプリ</th><th scope="col">日本の学校・宴会抽選アプリ</th><th scope="col">ネット接続型 Web ルーレット・クラウド公証</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">投影中の広告完全ゼロ</th><td class="col-us"><span class="yes">&#10003;</span> 無料・Pro とも広告 SDK ゼロ</td><td><span class="no">&#10007;</span> 無料版で全画面動画広告が割込</td><td><span class="no">&#10007;</span> 結果表示や戻る際に広告挿入</td><td><span class="warn">!</span> サイドバー広告や安定回線が必須</td></tr>
+<tr><th scope="row">サブスク疲れに反する買い切り</th><td class="col-us"><span class="yes">&#10003;</span> 非消耗型の単一ライフタイム解放</td><td><span class="no">&#10007;</span> 週額・年額の自動更新を強要</td><td><span class="warn">!</span> 広告除去 IAP や広告壁</td><td><span class="warn">!</span> クラウド課金や広告ページ</td></tr>
+<tr><th scope="row">AirPlay / HDMI 二画面プレゼンター分離</th><td class="col-us"><span class="yes">&#10003;</span> スマホ卓 × クリーン外部ステージ</td><td><span class="no">&#10007;</span> ミラーリングで操作画面が露出</td><td><span class="no">&#10007;</span> 単一画面の拡大表示のみ</td><td><span class="warn">!</span> ノート PC 二窓設定が必要</td></tr>
+<tr><th scope="row">オフライン SHA-256 確定と A4 公証 PDF</th><td class="col-us"><span class="yes">&#10003;</span> 開始前確定＋オフライン WebCrypto QR</td><td><span class="no">&#10007;</span> 暗号学的証明なし</td><td><span class="no">&#10007;</span> 監査指紋なし</td><td><span class="warn">!</span> サーバー封存のため名簿送信が必要</td></tr>
+<tr><th scope="row">100 名超の可読性と五機能一体型</th><td class="col-us"><span class="yes">&#10003;</span> 大人数は式典ドラムへ自動切替＋五機能</td><td><span class="no">&#10007;</span> 扇形の文字が小さく単一ルーレットのみ</td><td><span class="warn">!</span> あみだくじの人数上限が低い</td><td><span class="no">&#10007;</span> Web ルーレットのみ、50 名超で混雑</td></tr>
+<tr><th scope="row">教室 M×N 座席表と 180° 二視点</th><td class="col-us"><span class="yes">&#10003;</span> NG ペア・固定席・ハッシュ不変</td><td><span class="no">&#10007;</span> 非対応</td><td><span class="warn">!</span> 基本の座席シャッフルのみ</td><td><span class="no">&#10007;</span> 非対応</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="section" id="pricing">
+<div class="wrap">
+<div class="section-head" data-reveal>
+<span class="eyebrow">透明なプラン比較</span>
+<h2>永久無料クリーン版、または買い切り Pro 終身版</h2>
+<p class="lead">本ページでは金額を固定記載しません。実際の現地価格はアプリ内 Pro 画面と Apple 決済画面の StoreKit 2 が動的に表示します。</p>
+</div>
+<div class="pricing-grid">
+<article class="plan-card" data-reveal>
+<span class="plan-badge">永久無料</span>
+<h3 class="plan-title">CueWheel 無料クリーン版</h3>
+<p class="plan-tag">永久無料・広告ゼロ・五つの遊び方すべて開放</p>
+<ul class="feature-list">
+<li>常設 2 組の名簿 × 各最大 40 名</li>
+<li>投影中の広告は永久にゼロ</li>
+<li>五つの遊び方を全開放：ルーレット、あみだくじ、式典ドラム、教室座席表、マルチタッチ分け</li>
+<li>単機フルスクリーン舞台</li>
+<li>重複なしラウンド（K / N）と Reset Round</li>
+<li>米・台・日の三地域スターターテンプレート</li>
+<li>舞台即時 SHA-256 コミット指紋</li>
+<li>.cuewheelbak JSON バックアップの入出力</li>
+</ul>
+<p class="small muted">ソフト上限・データ人質ゼロ約束：2 組超または 40 名超の大容量バックアップを読み込んでも既存名簿と監査履歴は 100% 完全保持され閲覧可能。切り捨てや削除は一切行わず、3 組目追加・大人数二画面進行・PDF 出力時のみ穏やかに Pro を案内します。</p>
+</article>
+<article class="plan-card pro" data-reveal>
+<span class="plan-badge">Pro 買い切り</span>
+<h3 class="plan-title">CueWheel Pro 終身プロ版</h3>
+<p class="plan-tag">買い切り・サブスクなし</p>
+<p class="plan-sku">非消耗型ライフタイム SKU：com.chris.cuewheel.pro.lifetime</p>
+<ul class="feature-list">
+<li>無制限の名簿と 1,000+ 名規模</li>
+<li>AirPlay / HDMI 本格二画面プライベートディレクター卓</li>
+<li>多段階賞品キューと欠席無効票再抽選台・完全監査履歴</li>
+<li>透かしなし公式 A4 抽選証明書と教室座席表 PDF／CSV 出力</li>
+<li>カスタム舞台バナーと式典サウンドパック</li>
+<li>購入ボタン隣に常時表示の「Restore Purchases（購入復元）」</li>
+<li>オフライン環境でも一度確定した Pro 権利を優先維持</li>
+</ul>
+<p class="small muted">StoreKit 2 がアプリ内 Pro 画面と Apple 決済画面で現地価格を動的表示します。Pro 購入で抽選確率は一切変わりません。</p>
+</article>
+</div>
+<div class="stack" style="margin-top:22px">
+<div class="banner" data-reveal>
+<div><h3>Guideline 5.3 非賭博免責事項</h3><p>CueWheel は純粋なオフライン無作為抽出・チーム分け補助ツールであり、賞品・賭け・金銭取引を一切提供しません。Pro 購入で抽選確率は変わりません。</p></div>
+<span class="pill">純オフライン工具</span>
+</div>
+<div class="banner navy" data-reveal>
+<div><h3>Data Not Collected プライバシー約束</h3><p>広告 SDK ゼロ、分析 SDK ゼロ、アカウント不要、クラウド名簿サーバーゼロ。名簿・監査記録・バックアップは端末内に留まります。</p></div>
+<span class="pill">100% 端末内保存</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="open-source-notices">
+<div class="wrap">
+<div class="section-head" data-reveal>
+<span class="eyebrow">オープンソース順守</span>
+<h2>オープンソースソフトウェアライセンス表記</h2>
+<p class="lead">CueWheel は 13 件のオープンソースおよびパブリックドメイン実行時コンポーネントを同梱しています。逐語の完全な条文はアプリ内「About -&gt; Open Source Software Notices」で 100% オフライン閲覧でき、リポジトリの THIRD_PARTY_NOTICES.md にも収録しています。</p>
+</div>
+<div class="card" data-reveal>
+<div class="oss-block">
+<h3>Apache License, Version 2.0</h3>
+<ul>
+<li><strong>Kotlin Standard Library および Kotlin/Native Runtime 2.2.10</strong>（Google Guava および Google GWT 部分を含む）— Copyright 2010-2024 JetBrains s.r.o. and Kotlin Programming Language contributors</li>
+<li><strong>Kotlinx Coroutines 1.10.2</strong> — JetBrains s.r.o.</li>
+<li><strong>Kotlinx Atomicfu 0.26.1</strong> — JetBrains s.r.o.</li>
+<li><strong>Kotlinx Datetime 0.6.2</strong> — JetBrains s.r.o.</li>
+<li><strong>Kotlinx Serialization 1.8.1</strong> — JetBrains s.r.o.</li>
+<li><strong>JetBrains Annotations 23.0.0</strong> — JetBrains s.r.o.</li>
+<li><strong>AndroidX SQLite Bundled および Core 2.6.2</strong> — Copyright (C) The Android Open Source Project</li>
+<li><strong>AndroidX Annotation 1.9.1</strong> — Copyright (C) The Android Open Source Project</li>
+</ul>
+<h3>BSD 3-Clause License</h3>
+<ul>
+<li><strong>ThreeTen-Backport / JSR-310（kotlin.time）</strong> — Copyright (c) 2007-present, Stephen Colebourne および Michael Nascimento Santos</li>
+<li><strong>GNU libbacktrace</strong> — Copyright (C) 2012-2016 Free Software Foundation, Inc.</li>
+</ul>
+<h3>BSD 2-Clause License</h3>
+<ul>
+<li><strong>MPMC Bounded Queue</strong> — Copyright (c) 2010-2011, Dmitry Vyukov</li>
+</ul>
+<h3>Boost Software License 1.0</h3>
+<ul>
+<li><strong>Boost Hash および数学ユーティリティ</strong> — Copyright 2005-2014 Daniel James；Copyright 2001 Eric Ford および Hubert Holin</li>
+</ul>
+<h3>Public Domain（SQLite Blessing）</h3>
+<ul>
+<li><strong>SQLite C Database Engine 3.50.1</strong> — Dedicated to the Public Domain by D. Richard Hipp and the SQLite authors</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<div class="modal-backdrop" id="android-modal" hidden>
+<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="android-modal-title">
+<h2 id="android-modal-title">Android KMP v1.1 ロードマップ</h2>
+<p>CueWheel v1.0 は SwiftUI ネイティブ二画面ステージを備え iOS で先行リリース。共有 Kotlin Multiplatform コア（棄却サンプリング乱数、完全錯列、座席制約、CW1 ハッシュ）は v1.1 計画の Android Jetpack Compose 版へ手戻りゼロで再利用できる設計です。</p>
+<ul>
+<li>同じ 100% オフライン・広告ゼロ・Data Not Collected アーキテクチャ</li>
+<li>同じ五つの遊び方と CSV／Unicode 名簿取込</li>
+<li>同じ開始前 SHA-256 検証契約</li>
+</ul>
+<p class="small muted">現在 Android ストア版の配信はありません。本ダイアログはロードマップ情報の参考表示です。</p>
+<button class="btn btn-primary" type="button" data-close-modal>閉じる</button>
+</div>
+</div>
+
+<footer class="site-footer">
+<div class="footer-grid">
+<div>
+<div class="footer-brand"><img src="../assets/icon.png" width="32" height="32" alt="CueWheel アイコン"><span>CueWheel</span></div>
+<p class="small muted">名簿を貼ってクリーンな舞台を投影。100% オフライン、投影中広告ゼロ、Data Not Collected、買い切り・サブスクなし。</p>
+<p class="small">サポート：<a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
+</div>
+<div class="footer-col">
+<h4>製品ガイド</h4>
+<ul>
+<li><a href="./index.html#playground">体験プレイグラウンド</a></li>
+<li><a href="./index.html#showcase">実機画面 4 枚</a></li>
+<li><a href="./index.html#compare">競合比較表</a></li>
+<li><a href="./index.html#pricing">無料版 vs Pro</a></li>
+<li><a href="./index.html#open-source-notices">OSS ライセンス表記</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>サポート・法務</h4>
+<ul>
+<li><a href="./support.html">サポートと FAQ</a></li>
+<li><a href="./privacy.html">プライバシーポリシー</a></li>
+<li><a href="./terms.html">利用規約と EULA</a></li>
+<li><a href="../verify.html">オフライン SHA-256 検証</a></li>
+<li><a href="https://github.com/aomeios/cuewheel/issues">GitHub Issues</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom"><span>Copyright 2026 CueWheel。純オフライン非賭博ツール。</span><span>サポート：<a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

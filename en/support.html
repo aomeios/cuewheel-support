@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+<title>CueWheel Support and FAQ - Offline Draw Stage Help</title>
+<meta name="description" content="CueWheel support center: prefilled diagnostic mailto, copy email, quick answers for AirPlay dual-screen, CSV encodings, ladder derangement, seating and offline SHA-256 verify.">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-asset-prefix="../assets" data-lang="en">
+<div class="fiesta-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+<nav class="site-nav">
+<a class="brand" href="./index.html"><img src="../assets/icon.png" width="36" height="36" alt="CueWheel icon"><span>CueWheel</span></a>
+<ul class="nav-links">
+<li><a href="./index.html">Overview</a></li>
+<li><a href="./index.html#showcase">Showcase</a></li>
+<li><a href="./index.html#playground">Playground</a></li>
+<li><a href="./support.html">Support</a></li>
+<li><a href="./privacy.html">Privacy</a></li>
+<li><a href="./terms.html">Terms</a></li>
+<li><a href="../verify.html">Verify</a></li>
+</ul>
+<div class="nav-right"><div class="lang-switch">
+<a class="lang-btn active" href="./index.html" data-set-lang="en">English</a>
+<a class="lang-btn" href="../zh/index.html" data-set-lang="zh">Traditional Chinese</a>
+<a class="lang-btn" href="../ja/index.html" data-set-lang="ja">Japanese</a>
+</div></div>
+</nav>
+
+<header class="page-hero">
+<div class="wrap">
+<span class="eyebrow">Support Center</span>
+<h1>CueWheel Support &amp; FAQ</h1>
+<p class="lead">Need help with a live show, a classroom seating chart or an offline audit check? Start with a prefilled diagnostic email or search the eight core answers below.</p>
+</div>
+</header>
+
+<main class="wrap">
+<section class="section" style="padding-top:8px">
+<div class="contact-grid">
+<article class="card mail-card">
+<h2>Prefilled diagnostic email</h2>
+<p>One click prepares a support letter to <strong>aomeios.support@gmail.com</strong> with the essential diagnostic checklist so we can help faster. Nothing is sent until you press send in your mail app.</p>
+<a class="btn btn-primary" href="mailto:aomeios.support@gmail.com" data-diagnostic-mail data-subject="CueWheel Support Diagnostic" data-body="Hello CueWheel Support,&#10;&#10;Please describe what happened:&#10;- Device model and iOS version:&#10;- App version and language (English / Traditional Chinese / Japanese):&#10;- Mode (Wheel / Ladder / Stage Drum / Classroom Seating / Finger Chooser):&#10;- Steps to reproduce:&#10;- Expected result and actual result:&#10;- Does it happen offline or with AirPlay / HDMI connected?">Email CueWheel Support (prefilled)</a>
+<button class="btn btn-secondary" type="button" data-copy-email data-toast="Support email copied: aomeios.support@gmail.com">Copy support email</button>
+<p class="small muted">Direct address: <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
+</article>
+<article class="card mail-card">
+<h2>Offline verify and issue tracker</h2>
+<p>Recheck any draw without a network connection on the offline WebCrypto verify page. Paste a CW1 string or load a .cuewheelbak backup file; SHA-256 runs entirely in your browser.</p>
+<div class="row-wrap">
+<a class="btn btn-primary" href="../verify.html">Open Offline SHA-256 Verify</a>
+<a class="btn btn-secondary" href="https://github.com/aomeios/cuewheel/issues">GitHub Issues</a>
+</div>
+<p class="small muted">No account is required. Never upload private rosters to public issue threads; share only a synthetic sample or the CW1 digest when reporting a verification question.</p>
+</article>
+</div>
+</section>
+
+<section class="section" id="faq">
+<div class="section-head">
+<span class="eyebrow">Quick Answers</span>
+<h2>Eight core real-world FAQ</h2>
+<p class="lead">Filter by keyword: AirPlay, CSV, seating, derangement, backup, verify or restore.</p>
+</div>
+<div class="faq-search-wrap">
+<input class="faq-search" id="faq-search" type="search" placeholder="Search FAQ by keyword..." aria-label="Search FAQ by keyword">
+</div>
+<div class="faq-list">
+<details class="faq-item">
+<summary>1. How do I start AirPlay or HDMI dual-screen presenter mode?</summary>
+<p>Connect your iPhone or iPad to the TV or projector with AirPlay Screen Mirroring or a USB-C / Lightning HDMI adapter. CueWheel detects the external UIWindowScene automatically and splits the show: the phone remains the private director console, while the external 16:9 stage shows only the wheel, ladder, seating chart or drum with the SHA-256 fingerprint. Editing controls, settings, paywalls and preview buttons never appear on the external screen.</p>
+</details>
+<details class="faq-item">
+<summary>2. How do I import rosters from Excel, CSV or TSV with Shift-JIS or Big5?</summary>
+<p>Paste a column directly from Excel, Numbers or a notes app, or import a .csv / .tsv file. CueWheel detects UTF-8, Japanese Shift-JIS and Traditional Chinese Big5 encodings and maps seat number, name and optional weight columns. Double-layer nameplates separate duplicate names at year-end parties so two people with the same name are never confused on stage.</p>
+</details>
+<details class="faq-item">
+<summary>3. Can a host add a last-minute bonus prize or redraw an absent winner?</summary>
+<p>Yes. In Pro, the multi-tier prize queue lets you add a surprise bonus prize in about three seconds and continue drawing without rebuilding the roster. If a selected winner is not present, mark the ticket as void and redraw. Both the original draw and the void redraw stay in the local audit history, so the sequence is fully traceable.</p>
+</details>
+<details class="faq-item">
+<summary>4. How does classroom M x N seating handle aisles, fixed seats and NG pairs?</summary>
+<p>Choose rows and columns, then tap any grid cell to disable an aisle or empty desk. Lock fixed seats and enable front-row priority when needed. NG-pair mutual exclusion keeps specified students apart, and manual swaps are preserved with a note. Toggle 180-degree view flip to switch between teacher podium view and student-facing-blackboard view; the center-symmetric seat mapping and its SHA-256 fingerprint stay identical.</p>
+</details>
+<details class="faq-item">
+<summary>5. How does the ladder guarantee zero self-draw for gift exchange?</summary>
+<p>When gift-exchange safe mode is on, the ladder uses a uniform derangement over all valid no-self-match arrangements, so every active participant has a strict 0% chance of drawing themselves. For weighted wheels, CueWheel never hides weights: sector proportions and exact percentage chances are printed openly on the stage and in the audit certificate.</p>
+</details>
+<details class="faq-item">
+<summary>6. What happens if I import a large backup into the free edition?</summary>
+<p>The free edition stores 2 rosters of up to 40 people each, with all five play modes and zero ads. If you import a .cuewheelbak file with more rosters or more than 40 people, every existing roster and audit record stays 100% readable and is never truncated or deleted. Pro is offered gently only when you add a third roster, start a large-roster draw, use dual-screen presenter mode or export PDF files.</p>
+</details>
+<details class="faq-item">
+<summary>7. How does QR offline SHA-256 verification work?</summary>
+<p>Every draw seals a canonical CW1 string before frame zero of the animation. The A4 audit certificate and app share a QR link to the static verify page with the payload stored after the # fragment. URL fragments never leave the browser. Open verify.html, paste the CW1 string or load the .cuewheelbak backup; WebCrypto recomputes SHA-256 on your device and shows VERIFIED OFFLINE when it matches, or TAMPERED / MISMATCH if any character changed.</p>
+</details>
+<details class="faq-item">
+<summary>8. How do I use Restore Purchases after changing devices?</summary>
+<p>Pro is a single non-consumable lifetime purchase (SKU com.chris.cuewheel.pro.lifetime) with no subscription. On a new device, sign in with the same Apple ID, open the Pro screen and tap Restore Purchases next to the buy button. StoreKit 2 verifies the entitlement. A previously sealed Pro entitlement stays valid offline and is only cleared after an explicit StoreKit refund revocation.</p>
+</details>
+</div>
+<p class="faq-empty" hidden>No FAQ matched that keyword. Try another word or email aomeios.support@gmail.com.</p>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="footer-grid">
+<div>
+<div class="footer-brand"><img src="../assets/icon.png" width="32" height="32" alt="CueWheel icon"><span>CueWheel</span></div>
+<p class="small muted">100% offline draw stage. Zero ads during projection. Data Not Collected. One-Time Purchase, no subscription.</p>
+<p class="small">Support: <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
+</div>
+<div class="footer-col">
+<h4>Product</h4>
+<ul>
+<li><a href="./index.html#playground">Interactive Playground</a></li>
+<li><a href="./index.html#showcase">Real App Showcase</a></li>
+<li><a href="./index.html#compare">Competitive Comparison</a></li>
+<li><a href="./index.html#pricing">Free vs Pro</a></li>
+<li><a href="./index.html#open-source-notices">Open Source Notices</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Support and Legal</h4>
+<ul>
+<li><a href="./support.html">Support and FAQ</a></li>
+<li><a href="./privacy.html">Privacy Policy</a></li>
+<li><a href="./terms.html">Terms and EULA</a></li>
+<li><a href="../verify.html">Offline SHA-256 Verify</a></li>
+<li><a href="https://github.com/aomeios/cuewheel/issues">GitHub Issues</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom"><span>Copyright 2026 CueWheel. Non-gambling offline utility.</span><span>Support: <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
