@@ -31,8 +31,8 @@
 <div class="wrap">
 <span class="eyebrow">100% Offline WebCrypto</span>
 <h1>CueWheel Offline Verify</h1>
-<p class="lead">100% offline WebCrypto audit page. All math runs inside this page only. URL fragments after <span class="mono">#</span> are never sent to any server.</p>
-<p>Modes: full packet <span class="mono">#base64url</span> single-step verify, compact digest seal <span class="mono">#seal=CW1S|...</span> cross-check, and manual plus whole-backup offline verify.</p>
+<p class="lead">WebCrypto audit page. Verification runs offline after loading. All math runs inside this page only. URL fragments after <span class="mono">#</span> are never sent to any server.</p>
+<p>Modes: full packet <span class="mono">#base64url</span> hash comparison with the original certificate, compact digest seal <span class="mono">#seal=CW1S|...</span> cross-check, and manual plus whole-backup offline verify.</p>
 </div>
 </header>
 <main class="verify-wrap">
@@ -43,7 +43,7 @@
 <div class="card" id="sealCard" hidden>
 <h2>Compact digest seal locked by QR</h2>
 <p class="mono hash" id="sealLine"></p>
-<p>Paste the matching <span class="mono">CW1|...</span> string below, or load the matching <span class="mono">.cuewheelbak</span> backup file. This page recomputes SHA-256 locally and compares every character.</p>
+<p>Load the matching .cuewheelbak backup or paste a full verification packet. The CW1 text shown in the app omits the outcome required by modern seals.</p>
 </div>
 <div class="card" id="resultCard" hidden>
 <h2>Verify result</h2>
@@ -51,14 +51,14 @@
 <p class="mono hash" id="hashLine"></p>
 <p class="mono hash" id="metaLine"></p>
 <table id="rosterTable" hidden>
-<thead><tr><th>ID</th><th>Name</th><th>Weight</th><th>Chance</th></tr></thead>
+<thead><tr><th>ID</th><th>Name</th><th>Weight</th><th id="chanceHeader">First draw chance</th></tr></thead>
 <tbody id="rosterBody"></tbody>
 </table>
 <p id="winnerLine"></p>
 </div>
 <div class="card">
 <h2>Manual and whole-backup offline verify</h2>
-<p>Paste any <span class="mono">CW1|...</span> canonical string or a full verify page link:</p>
+<p>Load a backup for a complete record check. Paste a full verification link to compute its digest. Bare CW1 text checks only the draw inputs.</p>
 <textarea id="manualInput" placeholder="CW1|2026-12-16T08:00:00Z|WHEEL|Headline Prize|u1:Amy:1,u2:Bob:3|0123... (64 hex)"></textarea>
 <div class="row">
 <button id="verifyBtn" type="button">Verify pasted string</button>
@@ -69,7 +69,8 @@
 <div class="card">
 <h2>How the math works</h2>
 <p>Canonical payload shape: <span class="mono">CW1|timestampIso|modeCode|pctPrize|pctRoster|seedHex</span> where <span class="mono">seedHex</span> is 64 lowercase hex chars. Roster part is <span class="mono">pctId:pctName:weight</span> entries joined by commas, percent-encoded with RFC 3986 rules.</p>
-<p>Commit value: <span class="mono">commitHashHex = SHA-256 hex of UTF-8 canonicalPayload</span>, stage mark: first 8 chars. Full packet links carry the payload as Base64URL with no padding after <span class="mono">#</span>. Seal links carry <span class="mono">seal=CW1S|lockedCommitHash|lockedSeedHex|pctAuditId</span> and are resolved against a pasted string or a local backup envelope.</p>
+<p>New records hash CW1, the OUTCOME4 marker, the outcome and audit metadata with SHA-256. The short fingerprint is the first eight hex characters. A matching seal checks integrity against the printed digest. It cannot replay the draw or authenticate the issuer.</p>
+<p>Versions 1–3 omit the roster title, roster ID, audit ID and creation time from the hash. Earlier versions also omit some result labels and rules. Legacy CW1 hashes cover inputs only. Without an independent seal, a match checks internal consistency only.</p>
 <p>Backup envelope shape: <span class="mono">{ formatMagic: "CUEWHEEL_BACKUP_V1", schemaVersion: 1, auditRecords: [ { id, rosterTitle, mode, prizeTitle, timestampIso, seedHex, canonicalPayload, commitHashHex, shortFingerprint, winnerNames } ] }</span>. Files are read with FileReader readAsText on this device only and never uploaded.</p>
 </div>
 </main>
@@ -116,11 +117,152 @@ function parseCanonical(payload){
       try{id=decodeURIComponent(f[0]);name=decodeURIComponent(f[1]);}catch(e){return null;}
       if(!/^[1-9]\d*$/.test(f[2])){return null;}
       var w=parseInt(f[2],10);
-      if(!(w>=1)){return null;}
+      if(w>2147483647||pctEncode(id)!==f[0]||pctEncode(name)!==f[1]){return null;}
       roster.push({id:id,name:name,weight:w});
     }
   }
+  if(pctEncode(prize)!==prizeEnc||parts[5]!==seed){return null;}
   return {timestampIso:ts,modeCode:mode,prizeTitle:prize,roster:roster,seedHex:seed};
+}
+function pctEncode(raw){
+  var bytes=new TextEncoder().encode(String(raw==null?'':raw));
+  var hex='0123456789ABCDEF',out='';
+  for(var i=0;i<bytes.length;i++){
+    var b=bytes[i],c=String.fromCharCode(b);
+    var unres=(c>='A'&&c<='Z')||(c>='a'&&c<='z')||(c>='0'&&c<='9')||c==='-'||c==='_'||c==='.'||c==='~';
+    out+=unres?c:('%'+hex[b>>4]+hex[b&15]);
+  }
+  return out;
+}
+function modeCodeOf(mode){
+  var map={SPIN_WHEEL:'WHEEL',AMIDAKUJI:'AMIDAKUJI',STAGE_DRUM:'STAGE_DRUM',SEATING_GRID:'SEATING_GRID',FINGER_AND_TEAMS:'FINGER_TEAMS'};
+  return map[mode]||'';
+}
+function cellNums(key){
+  var nums=String(key).match(/-?\d+/g);
+  return (nums&&nums.length>=2)?[parseInt(nums[0],10),parseInt(nums[1],10)]:[0,0];
+}
+// Mirrors shared RecordCommitment.outcomeCanonical (v1: ids only; v2: + names).
+function outcomeCanonical(record,version){
+  function enc(s){return pctEncode(s);}
+  function byRowCol(a,b){return a.row-b.row||a.col-b.col;}
+  var specPart='-';
+  if(record.seatingSpec){
+    var sp=record.seatingSpec;
+    var dis=(sp.disabledCells||[]).map(function(c){return {row:c.row,col:c.col};}).sort(byRowCol).map(function(c){return c.row+'.'+c.col;}).join(';');
+    var fixedEntries=fixedSeatEntries(sp.fixedSeats).sort(byRowCol).map(function(e){return e.row+'.'+e.col+'='+enc(e.id);}).join(';');
+    var ka=(sp.keepApartPairs||[]).map(function(p){var a=enc(p.participantIdA),b=enc(p.participantIdB);return a<=b?a+'~'+b:b+'~'+a;}).sort().join(';');
+    specPart=[String(sp.rows),String(sp.cols),'f'+(sp.frontRowCount==null?1:sp.frontRowCount),'dis='+dis,'fixed='+fixedEntries,'ka='+ka,'desk='+(sp.deskPairColumns?'1':'0')].join(' ');
+  }
+  var assign=(record.seatingAssignments||[]).slice().sort(function(a,b){return byRowCol(a.canonicalTeacherCoord,b.canonicalTeacherCoord);}).map(function(a){
+    var base=a.canonicalTeacherCoord.row+'.'+a.canonicalTeacherCoord.col+'='+enc(a.participantId);
+    if(version>=3){return base+':'+enc(a.participantName)+':'+enc(a.badgeCode||'')+':'+enc(a.subLabel||'')+':'+(a.isFixedLock?'1':'0');}
+    return version>=2?base+':'+enc(a.participantName):base;
+  }).join(',');
+  var ami=(record.amidakujiMappings||[]).slice().sort(function(a,b){return a.startColumn-b.startColumn;}).map(function(m){
+    var base=enc(m.participantId)+'->'+enc(m.targetParticipantId!=null?m.targetParticipantId:m.targetLabel);
+    return version>=2?base+':'+enc(m.participantName)+':'+enc(m.targetLabel):base;
+  }).join(',');
+  var teams=(record.teamAssignments||[]).slice().sort(function(a,b){return a.teamIndex-b.teamIndex;}).map(function(t){
+    var base=t.teamIndex+':'+(t.memberIds||[]).map(enc).join('+');
+    if(version>=3){return base+':'+(t.memberNames||[]).map(enc).join('+')+':'+enc(t.teamName||'');}
+    return version>=2?base+':'+(t.memberNames||[]).map(enc).join('+'):base;
+  }).join(',');
+  var voids=(record.voidLogs||[]).map(function(v){
+    var base=enc(v.logId)+':'+enc(v.participantId)+':'+enc(v.reason);
+    return version>=3?base+':'+enc(v.participantName||'')+':'+enc(v.auditRecordId||''):base;
+  }).join(',');
+  var shares=(record.transparentShares||[]).map(function(s){
+    if(version>=3){return enc(s.participantId)+':'+enc(s.participantName)+':'+enc(s.badgeCode||'')+':'+enc(s.subLabel||'')+':'+s.weight+':'+s.basisPoints+':'+s.totalActiveWeight;}
+    return version>=2
+      ? enc(s.participantId)+':'+enc(s.participantName)+':'+enc(s.badgeCode||'')+':'+enc(s.subLabel||'')+':'+s.weight+':'+s.basisPoints
+      : enc(s.participantId)+':'+s.weight+':'+s.basisPoints;
+  }).join(',');
+  var metadata='';
+  if(version>=4){
+    var front=(record.seatingAssignments||[]).slice().sort(function(a,b){return byRowCol(a.canonicalTeacherCoord,b.canonicalTeacherCoord);})
+      .map(function(a){return a.isFrontRowPriority?'1':'0';}).join(',');
+    var columns=(record.amidakujiMappings||[]).slice().sort(function(a,b){return a.startColumn-b.startColumn;})
+      .map(function(m){return m.startColumn+'.'+m.endColumn;}).join(',');
+    var voidMeta=(record.voidLogs||[]).map(function(v){return enc(v.prizeId)+':'+v.voidedAtEpochMillis;}).join(',');
+    metadata='|audit='+enc(record.id)+'|roster='+enc(record.rosterId)+'|rosterTitle='+enc(record.rosterTitle)+
+      '|created='+record.createdAtEpochMillis+'|formal='+(record.prizeId!=null)+'|front='+front+'|columns='+columns+'|voidMeta='+voidMeta;
+    if(record.identities&&record.identities.length){metadata+='|identities='+record.identities.map(function(a){
+      return [a.participantId,a.participantName,a.badgeCode,a.subLabel].map(enc).join(':');
+    }).join(',');}
+  }
+  return [
+    'v'+version,
+    'mode='+modeCodeOf(record.mode),
+    'prizeId='+(record.prizeId!=null?enc(record.prizeId):'-'),
+    'title='+enc(record.prizeTitle||''),
+    'winners='+(record.winnerIds||[]).map(enc).join(','),
+    'names='+(record.winnerNames||[]).map(enc).join(','),
+    'shares='+shares,
+    'spec='+enc(specPart),
+    'assign='+assign,
+    'ami='+ami,
+    'teams='+teams,
+    'voids='+voids
+  ].join('|')+(version>=3?'|note='+enc(record.manualAnnotationNote||''):'')+metadata;
+}
+function fixedSeatEntries(raw){
+  var out=[];
+  if(!raw){return out;}
+  if(Array.isArray(raw)){
+    for(var i=0;i+1<raw.length;i+=2){
+      var k=raw[i],row,col;
+      if(k&&typeof k==='object'){row=k.row;col=k.col;}
+      else{var n=cellNums(k);row=n[0];col=n[1];}
+      out.push({row:row,col:col,id:raw[i+1]});
+    }
+    return out;
+  }
+  return Object.entries(raw).map(function(pair){var n=cellNums(pair[0]);return {row:n[0],col:n[1],id:pair[1]};});
+}
+async function sha256Hex(text){
+  return bytesToHex(new Uint8Array(await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))));
+}
+// New audit IDs require v4. Older formats retain their original hash inputs.
+async function recordCommitCandidates(record){
+  var payload=String(record.canonicalPayload||'');
+  if(String(record.id).startsWith('audit4_')){return [await sha256Hex(payload+'|OUTCOME4|'+outcomeCanonical(record,4))];}
+  return [
+    await sha256Hex(payload+'|OUTCOME3|'+outcomeCanonical(record,3)),
+    await sha256Hex(payload+'|OUTCOME2|'+outcomeCanonical(record,2)),
+    await sha256Hex(payload+'|OUTCOME1|'+outcomeCanonical(record,1)),
+    await sha256Hex(payload)
+  ];
+}
+function splitBoundInput(text){
+  var idx=text.indexOf('|OUTCOME4|');
+  if(idx>=0){return {packet:text.slice(0,idx),hashInput:text};}
+  idx=text.indexOf('|OUTCOME3|');
+  if(idx>=0){return {packet:text.slice(0,idx),hashInput:text};}
+  idx=text.indexOf('|OUTCOME2|');
+  if(idx>=0){return {packet:text.slice(0,idx),hashInput:text};}
+  idx=text.indexOf('|OUTCOME1|');
+  if(idx>=0){return {packet:text.slice(0,idx),hashInput:text};}
+  return {packet:text,hashInput:text};
+}
+// Display only fields present in the verified preimage, including retained winners after a redraw.
+function outcomeLabels(input){
+  var f=Object.create(null),people=new Map(),targets=new Map();
+  input.split('|').forEach(function(s){var i=s.indexOf('=');if(i>0)f[s.slice(0,i)]=s.slice(i+1);});
+  function items(key){return f[key]?f[key].split(','):[];}
+  function identity(row){var a=row.split(':');people.set(a[0],[a[3],a[2]].filter(Boolean).map(decodeURIComponent).join('-'));}
+  items('shares').forEach(function(row){if(row.split(':').length>=6)identity(row);});
+  items('assign').forEach(function(row){if(row.split(':').length>=5)identity(row.slice(row.indexOf('=')+1));});
+  items('identities').forEach(identity);
+  var names=items('names'),ids=items('winners'),labels=new Map();
+  function label(id,name){var b=people.get(id);return (b?'['+b+'] ':'')+decodeURIComponent(name||'')+' ('+decodeURIComponent(id)+')';}
+  ids.forEach(function(id,i){labels.set(id,label(id,names[i]));});
+  items('ami').forEach(function(row){
+    var a=row.split('->'),t=a[1].split(':');targets.set(a[0],labels.get(t[0])||decodeURIComponent(t[2]||t[0]));
+  });
+  var out=ids.map(function(id){return labels.get(id)+(targets.has(id)?' → '+targets.get(id):'');});
+  items('voids').forEach(function(row){var a=row.split(':');out.push('Void '+label(a[1],a[3]));});
+  return out.join(', ');
 }
 function showResult(info,commitHex){
   var card=document.getElementById('resultCard');
@@ -139,6 +281,8 @@ function showResult(info,commitHex){
   hashLine.textContent='commitHashHex: '+commitHex+'  |  short: '+commitHex.slice(0,8);
   meta.textContent='payload: '+info.parsed.timestampIso+' | '+info.parsed.modeCode+' | prize: '+info.parsed.prizeTitle;
   body.innerHTML='';
+  var weighted=info.parsed.modeCode==='WHEEL'||info.parsed.modeCode==='STAGE_DRUM';
+  document.getElementById('chanceHeader').hidden=!weighted;
   var total=0,i;
   for(i=0;i<info.parsed.roster.length;i++){total+=info.parsed.roster[i].weight;}
   if(info.parsed.roster.length>0){
@@ -146,8 +290,8 @@ function showResult(info,commitHex){
     for(i=0;i<info.parsed.roster.length;i++){
       var r=info.parsed.roster[i];
       var tr=document.createElement('tr');
-      var pct=total>0?(r.weight*100/total).toFixed(2)+'%':'-';
-      var cells=[r.id,r.name,String(r.weight),pct];
+      var cells=[r.id,r.name,String(r.weight)];
+      if(weighted){cells.push((Math.round(r.weight*10000/total)/100).toFixed(2)+'%');}
       for(var c=0;c<cells.length;c++){var td=document.createElement('td');td.textContent=cells[c];tr.appendChild(td);}
       body.appendChild(tr);
     }
@@ -156,21 +300,33 @@ function showResult(info,commitHex){
   card.scrollIntoView();
 }
 async function verifyPayloadText(payload,seal){
-  var parsed=parseCanonical(payload);
+  document.getElementById('batch').innerHTML='';
+  document.getElementById('autoStatus').innerHTML='';
+  var split=splitBoundInput(payload);
+  var parsed=parseCanonical(split.packet);
   if(!parsed){
     document.getElementById('resultCard').hidden=true;
     var st=document.getElementById('autoStatus');
     st.innerHTML='<span class="badge bad">TAMPERED / MISMATCH</span><p class="mono">Payload shape invalid. Need 6 CW1 segments with 64 hex seed.</p>';
     return null;
   }
-  var commitHex=bytesToHex(new Uint8Array(await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload))));
+  var commitHex=await sha256Hex(split.hashInput);
   if(seal){
-    var ok=commitHex===seal.lockedCommitHash.toLowerCase()&&parsed.seedHex===seal.lockedSeedHex.toLowerCase();
-    showResult({ok:ok,badge:ok?'VERIFIED AGAINST QR DIGEST SEAL':'TAMPERED / MISMATCH',parsed:parsed,winners:seal.winnerNames||''},commitHex);
+    if(split.packet===payload&&commitHex!==seal.lockedCommitHash.toLowerCase()&&parsed.seedHex===seal.lockedSeedHex.toLowerCase()){
+      document.getElementById('resultCard').hidden=true;
+      document.getElementById('autoStatus').innerHTML='<span class="badge info">INCOMPLETE — Load the matching backup or full packet. CW1 alone omits the outcome.</span>';
+      return {ok:false,incomplete:true,commitHex:commitHex,parsed:parsed};
+    }
+    var metaId=payload.match(/\|OUTCOME4\|.*\|audit=([^|]*)\|roster=/);
+    var ok=commitHex===seal.lockedCommitHash.toLowerCase()&&parsed.seedHex===seal.lockedSeedHex.toLowerCase()&&
+      (!metaId||metaId[1]===pctEncode(seal.lockedAuditId));
+    showResult({ok:ok,badge:ok?(split.packet===payload?'VERIFIED LEGACY INPUTS ONLY':'VERIFIED AGAINST QR DIGEST SEAL'):'TAMPERED / MISMATCH',parsed:parsed,winners:ok?outcomeLabels(payload):''},commitHex);
     return {ok:ok,commitHex:commitHex,parsed:parsed};
   }
-  showResult({ok:true,badge:'VERIFIED OFFLINE \u2014 SHA-256 MATCH',parsed:parsed,winners:''},commitHex);
-  return {ok:true,commitHex:commitHex,parsed:parsed};
+  // No expected digest in hand: parsing succeeded and the hash was recomputed,
+  // but nothing was compared — do not claim a match (Round-2 F4).
+  showResult({ok:true,badge:'PARSED OFFLINE \u2014 COMPARE HASH WITH CERTIFICATE',parsed:parsed,winners:outcomeLabels(payload)},commitHex);
+  return {ok:false,commitHex:commitHex,parsed:parsed};
 }
 function readSeal(){
   if(!window.location.hash||window.location.hash.indexOf('#seal=')!==0){return null;}
@@ -182,13 +338,15 @@ function readSeal(){
   var lockedCommitHash=body[0],lockedSeedHex=body[1];
   var lockedAuditId='';
   try{lockedAuditId=decodeURIComponent(body.slice(2).join('|'));}catch(e){return null;}
-  if(!/^[0-9a-fA-F]{64}$/.test(lockedCommitHash)){return null;}
+  if(!lockedAuditId||!/^[0-9a-fA-F]{64}$/.test(lockedCommitHash)){return null;}
   if(!/^[0-9a-fA-F]{64}$/.test(lockedSeedHex)){return null;}
   return {lockedCommitHash:lockedCommitHash,lockedSeedHex:lockedSeedHex,lockedAuditId:lockedAuditId};
 }
 async function verifyBackupJson(text,seal){
   var box=document.getElementById('batch');
   box.innerHTML='';
+  document.getElementById('autoStatus').innerHTML='';
+  document.getElementById('resultCard').hidden=true;
   var env;
   try{env=JSON.parse(text);}catch(e){
     box.innerHTML='<span class="badge bad">TAMPERED / MISMATCH</span><p class="mono">Backup file is not valid JSON.</p>';
@@ -201,33 +359,40 @@ async function verifyBackupJson(text,seal){
   var ul=document.createElement('ul');
   var targets=env.auditRecords;
   if(seal&&seal.lockedAuditId){
-    var hit=null;
-    for(var k=0;k<targets.length;k++){if(targets[k]&&targets[k].id===seal.lockedAuditId){hit=targets[k];break;}}
-    if(hit){targets=[hit];}
-    else{
+    targets=targets.filter(function(r){return r&&r.id===seal.lockedAuditId;});
+    if(targets.length!==1){
       targets=[];
       document.getElementById('resultCard').hidden=true;
-      box.innerHTML='<span class="badge bad">TAMPERED / MISMATCH</span><p class="mono">No matching audit record id found in this backup file.</p>';
+      box.innerHTML='<span class="badge bad">TAMPERED / MISMATCH</span><p class="mono">Expected one matching audit record in this backup.</p>';
       return;
     }
   }
   for(var i=0;i<targets.length;i++){
-    var r=targets[i];
+    var r=targets[i]||{};
     var li=document.createElement('li');
     var recomputed='';
-    try{recomputed=bytesToHex(new Uint8Array(await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(r.canonicalPayload))));}catch(e){recomputed='';}
-    var pass=recomputed&&recomputed===(r.commitHashHex||'').toLowerCase();
-    var seedOk=(r.seedHex||'').toLowerCase()===(String(r.canonicalPayload||'').split('|')[5]||'').toLowerCase();
+    var candidates=[];
+    try{candidates=await recordCommitCandidates(r);recomputed=candidates[0]||'';}catch(e){recomputed='';}
+    var storedHash=String(r.commitHashHex||'');
+    var pass=storedHash!==''&&candidates.indexOf(storedHash)>=0;
+    var seedOk=String(r.seedHex||'').toLowerCase()===(String(r.canonicalPayload||'').split('|')[5]||'').toLowerCase();
     var sealOk=true;
-    if(seal){sealOk=recomputed===seal.lockedCommitHash.toLowerCase()&&(r.seedHex||'').toLowerCase()===seal.lockedSeedHex.toLowerCase();}
+    if(seal){sealOk=storedHash===seal.lockedCommitHash.toLowerCase()&&String(r.seedHex||'').toLowerCase()===seal.lockedSeedHex.toLowerCase();}
     var parsed=parseCanonical(String(r.canonicalPayload||''));
-    var good=!!(parsed&&pass&&seedOk&&sealOk);
-    var label=(r.id||('record-'+i))+': '+(good?'PASS':'TAMPERED / MISMATCH');
+    var shape=typeof r.id==='string'&&typeof r.rosterId==='string'&&typeof r.rosterTitle==='string'&&
+      Number.isSafeInteger(r.createdAtEpochMillis)&&Array.isArray(r.winnerIds)&&Array.isArray(r.winnerNames)&&
+      Array.isArray(r.transparentShares)&&typeof r.seedHex==='string'&&typeof r.commitHashHex==='string';
+    var good=!!(shape&&parsed&&pass&&seedOk&&sealOk&&r.shortFingerprint===storedHash.slice(0,8)&&
+      r.timestampIso===parsed.timestampIso&&modeCodeOf(r.mode)===parsed.modeCode&&r.prizeTitle===parsed.prizeTitle);
+    if(pass){recomputed=storedHash;}
+    var version=candidates.length===1?4:3-candidates.indexOf(storedHash);
+    var scope=version===4?'v4 including audit metadata':version===0?'legacy inputs only, outcome unverified':'v'+version+' excluding roster title, IDs and creation time';
+    var label=(r.id||('record-'+i))+': '+(good?'PASS — '+scope:'TAMPERED / MISMATCH');
     if(seal&&targets.length===1&&!good){document.getElementById('resultCard').hidden=true;}
+    var names=good&&version>0?outcomeLabels(outcomeCanonical(r,version)):'';
     if(seal&&targets.length===1&&good){
       if(parsed){
-        var names=Array.isArray(r.winnerNames)?r.winnerNames.join(', '):'';
-        showResult({ok:true,badge:'VERIFIED AGAINST QR DIGEST SEAL',parsed:parsed,winners:names},recomputed);
+        showResult({ok:true,badge:'VERIFIED AGAINST QR DIGEST SEAL — '+scope,parsed:parsed,winners:names},recomputed);
       }
     }
     li.innerHTML='';
@@ -238,23 +403,26 @@ async function verifyBackupJson(text,seal){
     var detail=document.createElement('p');
     detail.className='mono hash';
     detail.textContent='recomputed '+recomputed+' vs stored '+(r.commitHashHex||'');
+    if(names){detail.textContent+=' · '+names;}
     li.appendChild(detail);
     ul.appendChild(li);
   }
   if(targets.length===0){
     var none=document.createElement('p');
-    none.textContent='No matching audit record id found in this backup file.';
+    none.textContent='Expected one matching audit record in this backup.';
     box.appendChild(none);
   }else{box.appendChild(ul);}
 }
 async function route(){
+  document.getElementById('resultCard').hidden=true;
+  document.getElementById('batch').innerHTML='';
   var seal=readSeal();
   var sealCard=document.getElementById('sealCard');
   var auto=document.getElementById('autoStatus');
   if(seal){
     sealCard.hidden=false;
     document.getElementById('sealLine').textContent='lockedCommitHash '+seal.lockedCommitHash+' | lockedSeedHex '+seal.lockedSeedHex+' | auditId '+seal.lockedAuditId;
-    auto.innerHTML='<span class="badge info">Digest seal loaded. Paste the CW1 string or load the .cuewheelbak file to cross-check.</span>';
+    auto.innerHTML='<span class="badge info">Digest seal loaded. Load the matching .cuewheelbak file or paste a full verification packet.</span>';
     return;
   }
   sealCard.hidden=true;
@@ -271,8 +439,8 @@ async function route(){
       var bytes=b64UrlToBytes(frag);
       var payload=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
       var res=await verifyPayloadText(payload,null);
-      if(res&&res.ok){
-        auto.innerHTML='<span class="badge ok">VERIFIED OFFLINE \u2014 SHA-256 MATCH</span><p class="mono hash">Full packet decoded from link fragment.</p>';
+      if(res){
+        auto.innerHTML='<span class="badge info">PARSED OFFLINE \u2014 recomputed SHA-256 below; compare with the certificate.</span><p class="mono hash">Full packet decoded from link fragment. commitHashHex: '+res.commitHex+'</p>';
       }
     }catch(e){
       auto.innerHTML='<span class="badge bad">TAMPERED / MISMATCH</span><p class="mono">Link fragment is not valid Base64URL UTF-8.</p>';
@@ -292,6 +460,7 @@ document.addEventListener('DOMContentLoaded',function(){
       window.location.hash='#'+raw;
       return;
     }
+    if(!seal&&window.location.hash.startsWith('#seal=')){await route();return;}
     if(raw.indexOf('CW1|')===0){
       await verifyPayloadText(raw,seal);
       return;
@@ -308,7 +477,11 @@ document.addEventListener('DOMContentLoaded',function(){
     var f=ev.target.files&&ev.target.files[0];
     if(!f){return;}
     var rd=new FileReader();
-    rd.onload=function(){verifyBackupJson(String(rd.result||''),readSeal());};
+    rd.onload=function(){
+      var seal=readSeal();
+      if(!seal&&window.location.hash.startsWith('#seal=')){route();return;}
+      verifyBackupJson(String(rd.result||''),seal);
+    };
     rd.readAsText(f);
   });
 });
